@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - OG Converter</title>
+<meta name="description" content="Privacy policy for OG Converter, the offline file converter for Windows. OG Converter does not collect, store or share personal data.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+<style>
+  /* Standalone page: same tokens and type as src/style.css, without the particle field. */
+  :root {
+    --bg: #0b0a09;
+    --ink: #ece7dc;
+    --ink-2: rgba(236, 231, 220, 0.74);
+    --ink-3: rgba(236, 231, 220, 0.56);
+    --line: rgba(236, 231, 220, 0.13);
+    --line-2: rgba(236, 231, 220, 0.26);
+    --accent: #f4b52f;
+    --on-accent: #0b0a09;
+    --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --f-serif: 'Instrument Serif', 'Times New Roman', serif;
+    --f-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --pad: clamp(16px, 4vw, 60px);
+    --gap: clamp(16px, 2vw, 32px);
+    --nav-h: 64px;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 17px;
+    line-height: 1.55;
+    font-variation-settings: 'wdth' 100;
+    overflow-x: hidden;
+  }
+
+  h1, h2, p, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  strong { font-weight: 600; color: var(--ink); }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  em {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  code {
+    font-family: var(--f-mono);
+    font-size: 0.8em;
+    padding: 0.05em 0.35em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .caps {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-variation-settings: 'wdth' 90;
+    font-weight: 400;
+  }
+
+  .skip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+
+  .grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: grain 0.9s steps(6) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-3%, 2%); }
+    40% { transform: translate(2%, -4%); }
+    60% { transform: translate(-4%, -1%); }
+    80% { transform: translate(3%, 3%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    height: var(--nav-h);
+    padding: 0 var(--pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+  }
+  .nav__brand { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+  .nav__name { font-weight: 650; font-size: 14px; letter-spacing: -0.005em; font-variation-settings: 'wdth' 118; }
+  .nav__alias { color: var(--ink-3); }
+  .nav__back { color: var(--ink-2); padding: 10px 0; white-space: nowrap; transition: color 0.3s; }
+  .nav__back:hover { color: var(--accent); }
+
+  /* ---------- head ---------- */
+  .head {
+    padding: clamp(56px, 12vh, 130px) var(--pad) clamp(40px, 7vh, 72px);
+    display: grid;
+    gap: 22px;
+  }
+  .head h1 {
+    font-size: clamp(56px, 10.4vw, 176px);
+    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variation-settings: 'wdth' 116;
+  }
+  .head h1 em { letter-spacing: -0.02em; font-size: 1.12em; line-height: 0.7; padding-right: 0.04em; }
+  .updated { color: var(--ink-2); }
+
+  .lede {
+    margin: 0 var(--pad);
+    padding: 22px 0 clamp(48px, 8vh, 88px);
+    border-top: 1px solid var(--line-2);
+  }
+  .lede p {
+    max-width: 52ch;
+    font-size: clamp(19px, 1.6vw, 24px);
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+  }
+  .license {
+    margin: 0 var(--pad);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 14px;
+  }
+
+  /* ---------- body: heading in the left rail, text on the right ---------- */
+  .policy { padding: 0 var(--pad); counter-reset: sec; }
+  .policy section {
+    counter-increment: sec;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--gap);
+    padding: clamp(32px, 6vh, 56px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .policy h2 {
+    align-self: start;
+    position: sticky;
+    top: 28px;
+    font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.08;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'wdth' 110;
+  }
+  .policy h2::before {
+    content: counter(sec, decimal-leading-zero);
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-variation-settings: 'wdth' 90;
+    color: var(--accent);
+  }
+  .policy__body { display: grid; gap: 16px; max-width: 76ch; color: var(--ink-2); min-width: 0; }
+  .policy__body a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--accent);
+    transition: color 0.3s;
+  }
+  .policy__body a:hover { color: var(--accent); }
+
+  .policy__body li { position: relative; padding-left: 1.5em; }
+  .policy__body li + li { margin-top: 10px; }
+  .policy__body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.8em;
+    height: 1px;
+    background: var(--accent);
+  }
+  .policy__body li ul { margin-top: 10px; }
+  .policy__body li li::before { background: var(--line-2); }
+
+  /* ---------- footer ---------- */
+  .footer { padding: 0 var(--pad); }
+  .footer__sign { margin: 10vh calc(var(--pad) * -0.4) 0; overflow: hidden; }
+  .footer__name {
+    font-size: 10vw; /* fits the full name edge to edge; the portfolio does this in JS */
+    line-height: 0.8;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    text-align: center;
+    user-select: none;
+  }
+  .footer__bar {
+    margin-top: 40px;
+    padding: 18px 0 36px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 30px;
+    color: var(--ink-3);
+  }
+  .footer__bar a { transition: color 0.3s; }
+  .footer__bar a:hover { color: var(--accent); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .policy section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .policy h2 { position: static; }
+    .policy__body { max-width: none; }
+  }
+  @media (max-width: 520px) {
+    .nav__alias { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grain { animation: none; }
+  }
+  @media print {
+    .grain, .skip, .nav__back, .footer__sign { display: none !important; }
+    html { background: #fff; color: #000; }
+    :root { --ink: #000; --ink-2: #222; --ink-3: #555; --line: #ccc; --line-2: #999; --accent: #000; }
+    .policy h2 { position: static; }
+  }
+</style>
+</head>
+<body>
+<a class="skip caps" href="#policy">Skip to policy</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__brand" href="../../">
+    <span class="nav__name">Anandhu Suresh</span>
+    <span class="nav__alias caps">a.k.a. Dr Atomic</span>
+  </a>
+  <a class="nav__back caps" href="../../">Back to portfolio</a>
+</header>
+
+<main id="policy">
+  <div class="head">
+    <h1>OG Converter <br>Privacy <em>Policy</em></h1>
+    <p class="updated caps">Effective date: 12 November 2026 &middot; Applies to OG Converter for Windows (Microsoft Store and GitHub releases) and Linux</p>
+  </div>
+
+  <div class="lede">
+    <p><strong>In short:</strong> OG Converter works on your files entirely on your own computer. It does not collect, store, sell or share any personal data. It has no account, no analytics, no telemetry and no advertising, and your files are never uploaded.</p>
+  </div>
+
+  <div class="policy">
+    <section>
+      <h2>Who we are</h2>
+      <div class="policy__body">
+        <p>OG Converter is a free, open-source file converter developed by Dr Atomic. In this policy, "we" means the developer and "the app" means OG Converter. The full source code is public at <a href="https://github.com/Dr-At0mic/og-converter">github.com/Dr-At0mic/og-converter</a>, so anyone can check how it handles data.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Information we collect</h2>
+      <div class="policy__body">
+        <p>None. The developer receives no information about you, your device, your files or how you use the app. The app has no user accounts and contains no analytics, telemetry, crash-reporting or advertising code.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How your files are handled</h2>
+      <div class="policy__body">
+        <ul>
+          <li>Every conversion, compression, archive, edit and action runs locally on your computer. Your files are never sent to the developer or to any online conversion service.</li>
+          <li>Converted files are saved where you choose: next to the original file by default, or in a folder you pick in Settings.</li>
+          <li>Text extraction (OCR) uses the text-recognition engine built into Windows and runs on your device.</li>
+          <li>Some conversions use other programs installed on your computer, such as FFmpeg, Microsoft Office, LibreOffice, 7-Zip or Microsoft Edge. They run locally as well, and their own privacy terms apply to them.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What is stored on your computer</h2>
+      <div class="policy__body">
+        <p>The app keeps a few files on your own device, in <code>%AppData%\OGConverter</code> on Windows:</p>
+        <ul>
+          <li>your settings (keys, wheel size, theme, output folder and similar preferences);</li>
+          <li>wheel templates you add;</li>
+          <li>optional helper tools you choose to download, in <code>%LocalAppData%\OGConverter\tools</code>.</li>
+        </ul>
+        <p>The "Recent activity" list is kept in memory only while the app is running. None of this ever leaves your computer. You can delete it at any time by removing those folders or uninstalling the app.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How the app uses your input and screen</h2>
+      <div class="policy__body">
+        <p>To open its wheel, OG Converter watches for one thing: you dragging a file and tapping one of the keys you configured (Shift, Ctrl, Alt and so on). It does not record what you type. In supported code editors it uses Windows accessibility features (UI Automation) to read the name of the file you pressed on, so it knows which file to convert. Nothing is stored or transmitted. Items are copied to your clipboard (a file path, a checksum, extracted text or an image) only when you choose an action that does this.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>When the app connects to the internet</h2>
+      <div class="policy__body">
+        <p>OG Converter works offline. It only goes online when you ask it to do something that needs a download. In each case the request goes directly to the service named below, which receives the usual technical details of any web request, such as your IP address. The developer receives nothing.</p>
+        <ul>
+          <li><strong>Checking for updates</strong> (GitHub release only, when you click "Check for updates"): the app asks GitHub for the latest release and, if you choose to update, downloads it from GitHub. The Microsoft Store version is updated by the Microsoft Store instead.</li>
+          <li><strong>Installing optional helpers</strong> (only when you click Install): FFmpeg, LibreOffice or 7-Zip are installed with Windows Package Manager (winget) from their official sources, and Guetzli is downloaded from its official GitHub release. On Linux, your system's package manager is used.</li>
+          <li><strong>Pictures linked from documents:</strong> when you convert a Markdown/README file or a saved web page that links to online images (for example badges or screenshots), Microsoft Edge loads those images so they appear in the output, just as a browser would when you open the file.</li>
+          <li><strong>Links you open:</strong> buttons such as "Release page", "Source code", "Report a bug" or "Open in Microsoft Store" open the page in your browser or the Microsoft Store.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Microsoft Store</h2>
+      <div class="policy__body">
+        <p>If you install OG Converter from the Microsoft Store, Microsoft handles the download, licensing and updates under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. Microsoft may provide the developer with aggregated, anonymous statistics such as install counts and crash summaries. These cannot be used to identify you, and the developer does not combine them with any other data.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sharing and selling data</h2>
+      <div class="policy__body">
+        <p>We do not sell, rent, share or disclose personal data, because we do not collect any.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <div class="policy__body">
+        <p>OG Converter is suitable for all ages and does not knowingly collect information from anyone, including children.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your rights</h2>
+      <div class="policy__body">
+        <p>Because we hold no personal data about you, there is nothing for us to access, correct, export or delete. All data the app creates stays on your device and is under your control.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <div class="policy__body">
+        <p>If the app's handling of data ever changes, this page will be updated and the effective date above will change. Significant changes will also be noted in the app's release notes.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <div class="policy__body">
+        <p>Questions about this policy or the app can be raised on the project's issue tracker: <a href="https://github.com/Dr-At0mic/og-converter/issues">github.com/Dr-At0mic/og-converter/issues</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="license">&copy; 2026 Dr Atomic &middot; OG Converter is free and open-source software licensed under the GNU GPL v3.</p>
+</main>
+
+<footer class="footer">
+  <div class="footer__sign" aria-hidden="true">
+    <div class="footer__name">ANANDHU SURESH</div>
+  </div>
+  <div class="footer__bar caps">
+    <span>Anandhu Suresh</span>
+    <a href="../../">Back to portfolio</a>
+    <a href="#policy">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>
