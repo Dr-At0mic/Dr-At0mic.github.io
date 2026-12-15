@@ -1497,6 +1497,229 @@ function playbook(c) {
   return { ...c.done({ dust: 3.6 }), tilt: [0.62, -0.18, 0] };
 }
 
+/* ---------- Adzy: one workspace database, publishing to six networks ---------- */
+// The workspace's own database sits in the middle; posts flow out along six spokes to the
+// networks, and leads drift back in from the outer ring to land in the database.
+function broadcast(c) {
+  const N = c.n;
+  const spin = 0.07;
+  const o = (b, a = 0) => ({ s: 0.8, b, a, w: spin });
+  dbCylinder(c, [0, 0, 0], 0.3, 0.36, Math.floor(N * 0.14), o(1.05));
+  const R = 1.05;
+  const nets = 6;
+  for (let i = 0; i < nets; i++) {
+    const t = (i / nets) * TAU + 0.3;
+    const p = [Math.cos(t) * R, 0, Math.sin(t) * R];
+    circle(c, p, 0.13, Math.floor(N * 0.014), o(1.1, i === 0 ? 1 : 0), { plane: 'xz', jit: 0.002 });
+    ball(c, p, 0.035, Math.floor(N * 0.006), o(1.2, 1));
+    segment(c, [Math.cos(t) * 0.32, 0.05, Math.sin(t) * 0.32], [Math.cos(t) * (R - 0.14), 0.05, Math.sin(t) * (R - 0.14)], Math.floor(N * 0.016), o(0.75, 0.4), { flow: true, jit: 0.002, lift: 0.12 });
+    // a post card hovering over each network
+    const card = (u, v) => [p[0] + u, 0.3 + v, p[2]];
+    outline(c, [[-0.09, -0.07], [0.09, -0.07], [0.09, 0.07], [-0.09, 0.07]], card, Math.floor(N * 0.005), o(0.8), { jit: 0.0015 });
+    textLine(c, card, -0.07, 0.07, 0.03, Math.floor(N * 0.0015), o(0.6), { h: 0.008, ch: 0.012 });
+    textLine(c, card, -0.07, 0.03, -0.01, Math.floor(N * 0.0012), o(0.6, 1), { h: 0.008, ch: 0.012 });
+  }
+  // leads drifting in from the wider world
+  for (let i = 0; i < N * 0.05; i++) {
+    const t = c.r() * TAU;
+    const r0 = 1.5 + c.r() * 0.5;
+    const k = c.r();
+    const r = r0 + (0.3 - r0) * k;
+    const tw = t + k * 0.9;
+    c.add(Math.cos(tw) * r, -0.12 + c.gauss() * 0.03, Math.sin(tw) * r, 0.6, 0.35 + k * 0.5, k > 0.75 ? 1 : 0, k, spin);
+  }
+  c.mark([0.3, 0.2, 0], 'one database per workspace', spin);
+  c.mark([Math.cos(0.3) * R, 0.42, Math.sin(0.3) * R], 'six networks, one composer', spin);
+  return { ...c.done({ dust: 3.6 }), tilt: [0.55, 0, 0] };
+}
+
+/* ---------- FloatPro observability: a trace, span by span ---------- */
+// A request's trace as a waterfall — one bar per span, children indented under their parents —
+// with an uptime probe's pulse running above it and one span lit where the alert fired.
+function traceWaterfall(c) {
+  const N = c.n;
+  const spin = 0;
+  const at = (u, v) => [u, v, 0];
+  // [start, end, depth]
+  const spans = [
+    [0, 1, 0], [0.04, 0.3, 1], [0.06, 0.18, 2], [0.2, 0.28, 2], [0.32, 0.86, 1], [0.34, 0.5, 2], [0.36, 0.44, 3],
+    [0.52, 0.8, 2], [0.55, 0.62, 3], [0.66, 0.78, 3], [0.88, 0.98, 1],
+  ];
+  const W = 2.3;
+  const x0 = -W / 2;
+  spans.forEach(([s, e, d], i) => {
+    const y = 0.62 - i * 0.12;
+    const hot = i === 7;
+    const o = { s: 0.75, b: hot ? 1.3 : 0.9 - d * 0.08, a: hot ? 1 : 0, w: spin };
+    const xa = x0 + s * W;
+    const xb = x0 + e * W;
+    outline(c, [[xa, y - 0.035], [xb, y - 0.035], [xb, y + 0.035], [xa, y + 0.035]], at, Math.floor(N * 0.006 + (e - s) * N * 0.02), o, { jit: 0.0015 });
+    sheet(c, xb - xa, 0.05, (u, v) => [(xa + xb) / 2 + u, y + v, 0], Math.floor((e - s) * N * 0.025), { ...o, b: o.b * 0.35 });
+    if (d > 0) segment(c, [xa - 0.02, y + 0.12, 0], [xa - 0.02, y, 0], Math.floor(N * 0.002), { s: 0.5, b: 0.3, w: spin });
+  });
+  // the time axis, and the probe's heartbeat above the trace
+  segment(c, [x0, -0.8, 0], [x0 + W, -0.8, 0], Math.floor(N * 0.02), { s: 0.5, b: 0.3, w: spin });
+  for (let k = 0; k <= 10; k++) segment(c, [x0 + (k / 10) * W, -0.8, 0], [x0 + (k / 10) * W, -0.84, 0], Math.floor(N * 0.0008), { s: 0.5, b: 0.4, w: spin });
+  const beat = [];
+  for (let k = 0; k <= 160; k++) {
+    const u = k / 160;
+    const ph = (u * 6) % 1;
+    const y = ph < 0.08 ? Math.sin((ph / 0.08) * Math.PI) * 0.16 : ph < 0.12 ? -Math.sin(((ph - 0.08) / 0.04) * Math.PI) * 0.05 : 0;
+    beat.push([x0 + u * W, 0.92 + y, -0.05]);
+  }
+  polyline(c, beat, Math.floor(N * 0.06), { s: 0.7, b: 0.9, a: 0.3, w: spin }, { flow: true, jit: 0.002 });
+  c.mark([x0 + 0.66 * W, 0.62 - 7 * 0.12, 0], 'slow span — the alert fired here', spin);
+  c.mark([x0, 1.08, 0], 'uptime probe', spin, 'left');
+  return { ...c.done({ dust: 3.6 }), tilt: [0.18, -0.35, 0] };
+}
+
+/* ---------- PitchPosture: pose landmarks over a spoken answer ---------- */
+// The upper body as MediaPipe sees it — landmarks joined by bones — with a gaze ray to the
+// camera, and the answer's waveform underneath, its filler words lit.
+function pose(c) {
+  const N = c.n;
+  const spin = 0;
+  const o = (b, a = 0, s = 0.8) => ({ s, b, a, w: spin });
+  const head = [0, 0.78, 0];
+  // head and face
+  for (let i = 0; i < N * 0.12; i++) {
+    const d = c.dir();
+    c.add(head[0] + d[0] * 0.24, head[1] + d[1] * 0.3, head[2] + d[2] * 0.22, 0.7, 0.25 + Math.max(0, d[2]) * 0.8, 0, -1, spin);
+  }
+  for (const ex of [-0.08, 0.08]) ball(c, [ex, 0.82, 0.21], 0.016, Math.floor(N * 0.006), o(1.3, 1));
+  ball(c, [0, 0.72, 0.23], 0.012, Math.floor(N * 0.003), o(1));
+  const J = {
+    ls: [-0.42, 0.32, 0], rs: [0.42, 0.32, 0], le: [-0.6, -0.12, 0.12], re: [0.6, -0.12, 0.12],
+    lw: [-0.38, -0.46, 0.3], rw: [0.38, -0.46, 0.3], lh: [-0.28, -0.6, 0], rh: [0.28, -0.6, 0], neck: [0, 0.42, 0],
+  };
+  const bones = [['ls', 'rs'], ['ls', 'le'], ['le', 'lw'], ['rs', 're'], ['re', 'rw'], ['ls', 'lh'], ['rs', 'rh'], ['lh', 'rh'], ['neck', 'ls'], ['neck', 'rs']];
+  bones.forEach(([a, b]) => segment(c, J[a], J[b], Math.floor(N * 0.014), o(0.85, 0, 0.7), { jit: 0.003 }));
+  segment(c, [0, 0.5, 0], J.neck, Math.floor(N * 0.004), o(0.85));
+  Object.values(J).forEach((p) => ball(c, p, 0.025, Math.floor(N * 0.006), o(1.25, 0.5)));
+  // shoulder level and the gaze ray to the camera
+  segment(c, [-0.62, 0.32, 0], [0.62, 0.32, 0], Math.floor(N * 0.01), o(0.45, 1, 0.55), { jit: 0.001 });
+  segment(c, [0, 0.82, 0.24], [0, 0.82, 1.2], Math.floor(N * 0.012), o(0.6, 0.6, 0.6), { flow: true, jit: 0.002 });
+  boxEdges(c, [0, 0.82, 1.3], [0.12, 0.08, 0.08], Math.floor(N * 0.01), o(0.9));
+  // the answer's waveform, fillers lit
+  const fillers = [[0.18, 0.24], [0.52, 0.57], [0.8, 0.86]];
+  for (let i = 0; i < N * 0.13; i++) {
+    const u = c.r();
+    const filler = fillers.some(([a, b]) => u > a && u < b);
+    const env = Math.abs(Math.sin(u * 47) * Math.sin(u * 13.7 + 1)) * (filler ? 0.07 : 0.16);
+    c.add(-1.1 + u * 2.2, -0.95 + (c.r() * 2 - 1) * env, 0.15, 0.6, filler ? 1.2 : 0.6, filler ? 1 : 0, u, spin);
+  }
+  c.mark([0.62, 0.36, 0], 'shoulders level', spin);
+  c.mark([-1.1 + 0.54 * 2.2, -0.85, 0.15], '“um” — a filler', spin);
+  return { ...c.done({ dust: 3.6 }), tilt: [0.1, -0.45, 0] };
+}
+
+/* ---------- Overag: an overlay the screen share can't see ---------- */
+// Your desktop at the back, the overlay floating in front of it — and beside them the
+// captured frame that viewers get, where the overlay simply isn't there.
+function overlay(c) {
+  const N = c.n;
+  const spin = 0;
+  const o = (b, a = 0) => ({ s: 0.75, b, a, w: spin });
+  const screen = (cx, cz) => (u, v) => [cx + u, v, cz];
+  const desk = (cx, cz, share) => {
+    const to3 = screen(cx, cz);
+    outline(c, [[-0.7, -0.45], [0.7, -0.45], [0.7, 0.45], [-0.7, 0.45]], to3, Math.floor(N * 0.04), o(share ? 0.7 : 0.9), { jit: 0.002 });
+    segment(c, to3(-0.7, 0.36), to3(0.7, 0.36), Math.floor(N * 0.008), o(0.5));
+    for (let k = 0; k < 6; k++) textLine(c, to3, -0.6, 0.5 - (k % 3) * 0.15, 0.24 - k * 0.1, Math.floor(N * 0.006), o(0.45));
+    sheet(c, 1.4, 0.9, to3, Math.floor(N * 0.02), o(0.12));
+  };
+  desk(-0.82, 0, false);
+  // the overlay itself, in front
+  const ov = (u, v) => [-0.7 + u, 0.05 + v, 0.28];
+  outline(c, roundedRect(0.62, 0.42, 0.05), ov, Math.floor(N * 0.03), o(1.2, 1), { jit: 0.0015 });
+  sheet(c, 0.58, 0.38, ov, Math.floor(N * 0.03), o(0.35, 1));
+  for (let k = 0; k < 3; k++) textLine(c, ov, -0.24, 0.2 - k * 0.08, 0.1 - k * 0.09, Math.floor(N * 0.006), o(1, 1));
+  // the frame the share captures: same desktop, no overlay
+  desk(0.82, 0, true);
+  const capt = screen(0.82, 0);
+  for (const [u, v] of [[-0.72, -0.47], [0.72, -0.47], [0.72, 0.47], [-0.72, 0.47]]) {
+    const sx = Math.sign(u);
+    const sy = Math.sign(v);
+    segment(c, capt(u, v), capt(u - sx * 0.14, v), Math.floor(N * 0.003), o(1.1, 0.6));
+    segment(c, capt(u, v), capt(u, v - sy * 0.12), Math.floor(N * 0.003), o(1.1, 0.6));
+  }
+  outline(c, roundedRect(0.62, 0.42, 0.05), (u, v) => capt(0.25 + u, 0.05 + v), Math.floor(N * 0.006), o(0.18), { jit: 0.004 });
+  c.mark([-0.7 + 0.31, 0.26, 0.28], 'what you see', spin);
+  c.mark([0.82 + 0.72, 0.47, 0], 'what the share sees', spin);
+  return { ...c.done({ dust: 3.6 }), tilt: [0.1, 0.2, 0] };
+}
+
+/* ---------- Aide: the day as an orbit ---------- */
+// The ORBIT dial: a 24-hour ring, the day's events as arcs on inner orbits, a hand at "now" —
+// and the home server below it, syncing whenever the phone can reach it.
+function orbitDay(c) {
+  const N = c.n;
+  const spin = 0.05;
+  const o = (b, a = 0) => ({ s: 0.8, b, a, w: spin });
+  const R = 1.05;
+  const at = (h, r, y = 0) => {
+    const t = (h / 24) * TAU - Math.PI / 2;
+    return [Math.cos(t) * r, y, Math.sin(t) * r];
+  };
+  circle(c, [0, 0, 0], R, Math.floor(N * 0.07), o(0.6), { jit: 0.002 });
+  for (let h = 0; h < 24; h++) segment(c, at(h, R), at(h, R - (h % 6 ? 0.04 : 0.1)), Math.floor(N * 0.0015), o(h % 6 ? 0.6 : 1));
+  // events: [start hour, end hour, orbit]
+  const events = [[7, 8, 0.8], [9.5, 11, 0.65], [11.5, 12.25, 0.8], [14, 16, 0.65], [16.5, 17, 0.5], [19, 21, 0.8]];
+  const now = 15;
+  events.forEach(([a, b, r]) => {
+    const lit = now >= a && now <= b;
+    circle(c, [0, 0, 0], r, Math.floor(N * 0.018 * (b - a)), o(lit ? 1.3 : 0.85, lit ? 1 : 0), { jit: 0.004, arc: [(a / 24) * TAU - Math.PI / 2, (b / 24) * TAU - Math.PI / 2] });
+    ball(c, at(a, r), 0.02, Math.floor(N * 0.003), o(1.1, lit ? 1 : 0));
+  });
+  segment(c, [0, 0, 0], at(now, R + 0.08), Math.floor(N * 0.02), o(1.2, 1), { jit: 0.002 });
+  ball(c, [0, 0, 0], 0.05, Math.floor(N * 0.01), o(1.2, 1));
+  // the home server, and the sync line up to the phone
+  boxEdges(c, [0, -0.95, 0], [0.5, 0.18, 0.34], Math.floor(N * 0.03), o(0.9));
+  for (let k = 0; k < 3; k++) ball(c, [-0.16 + k * 0.05, -0.95, 0.18], 0.01, Math.floor(N * 0.002), o(1.2, 1));
+  segment(c, [0, -0.85, 0], [0, -0.06, 0], Math.floor(N * 0.02), o(0.6, 0.5), { flow: true, jit: 0.002 });
+  c.mark(at(now, R + 0.1), 'now', spin);
+  c.mark([0.25, -0.95, 0.17], 'home server — sync when reachable', spin);
+  return { ...c.done({ dust: 3.6 }), tilt: [0.7, 0, 0] };
+}
+
+/* ---------- Pulse: every machine's telemetry on one console ---------- */
+// Agents on three machines push to the hub; one WebSocket carries it all to the tablet,
+// where each metric is a ring gauge and the network a running graph.
+function consoleGauges(c) {
+  const N = c.n;
+  const spin = 0;
+  const o = (b, a = 0) => ({ s: 0.8, b, a, w: spin });
+  const tab = (u, v) => [0.35 + u, v, 0];
+  outline(c, roundedRect(1.5, 0.98, 0.07), tab, Math.floor(N * 0.04), o(1), { jit: 0.0015 });
+  // four gauges: cpu, ram, disk, gpu
+  const fills = [0.72, 0.48, 0.31, 0.86];
+  fills.forEach((f, i) => {
+    const [gx, gy] = tab(-0.5 + i * 0.33, 0.16);
+    const start = Math.PI * 1.25;
+    circle(c, [gx, gy, 0], 0.12, Math.floor(N * 0.012), o(0.35), { plane: 'xy', jit: 0.002, arc: [start - Math.PI * 1.5, start] });
+    circle(c, [gx, gy, 0], 0.12, Math.floor(N * 0.02 * f), o(1.15, f > 0.8 ? 1 : 0.3), { plane: 'xy', jit: 0.002, arc: [start - Math.PI * 1.5 * f, start] });
+    ball(c, [gx, gy, 0], 0.01, Math.floor(N * 0.002), o(0.9));
+  });
+  // a network graph along the bottom
+  const pts = [];
+  for (let k = 0; k <= 80; k++) {
+    const u = k / 80;
+    pts.push(tab(-0.62 + u * 1.24, -0.3 + Math.abs(Math.sin(u * 19) * Math.cos(u * 7)) * 0.14));
+  }
+  polyline(c, pts, Math.floor(N * 0.04), o(0.9, 0.2), { flow: true, jit: 0.0015 });
+  // three agents → the hub → one WebSocket to the tablet
+  const hub = [-1.05, 0, 0.2];
+  boxEdges(c, hub, [0.22, 0.16, 0.18], Math.floor(N * 0.012), o(1));
+  [[-1.55, 0.55, -0.2], [-1.65, 0, 0.3], [-1.5, -0.55, -0.1]].forEach((p) => {
+    boxEdges(c, p, [0.16, 0.11, 0.13], Math.floor(N * 0.008), o(0.75));
+    segment(c, p, hub, Math.floor(N * 0.01), o(0.55, 0.3), { flow: true, jit: 0.002 });
+  });
+  segment(c, hub, tab(-0.75, 0), Math.floor(N * 0.02), o(0.8, 1), { flow: true, jit: 0.002 });
+  c.mark(tab(-0.5 + 3 * 0.33, 0.3), 'GPU 86%', spin);
+  c.mark([-0.6, 0.06, 0.12], 'one WebSocket', spin);
+  return { ...c.done({ dust: 3.6 }), tilt: [0.08, -0.3, 0] };
+}
+
 /* ---------- services: the stack, exploded ---------- */
 function stack(c) {
   const N = c.n;
@@ -1712,6 +1935,12 @@ export const FORMS = {
   funnel: { build: funnel, label: 'lead → MQL → SQL → won' },
   vehicle: { build: vehicle, label: 'odometer → receivables' },
   playbook: { build: playbook, label: 'playbooks an agent loads' },
+  broadcast: { build: broadcast, label: 'one workspace · six networks' },
+  'trace-waterfall': { build: traceWaterfall, label: 'a trace, span by span' },
+  pose: { build: pose, label: 'pose landmarks · fillers' },
+  overlay: { build: overlay, label: 'excluded from capture' },
+  'orbit-day': { build: orbitDay, label: 'the day as an orbit' },
+  console: { build: consoleGauges, label: 'one WebSocket · every machine' },
   stack: { build: stack, label: 'database → api → web → phone' },
   armillary: { build: armillary, label: 'the toolkit' },
   'commit-graph': { build: commitGraph, label: 'commits × repositories' },

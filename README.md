@@ -94,6 +94,12 @@ A `form` is `"form": "name"` or `"form": { "name": "…", "caption": "…", …p
 | `funnel` | Leads spiralling down through MQL, SQL and opportunity; the few that convert land in a database |
 | `vehicle` | A car on a road with a post every kilometre and its odometer above it |
 | `playbook` | An open book with pages mid-turn, its lines streaming up into an agent |
+| `broadcast` | One workspace database, posts flowing out to six networks and leads drifting back in |
+| `trace-waterfall` | A request's trace as a waterfall of spans, with an uptime probe's pulse above it |
+| `pose` | Upper-body pose landmarks with a gaze ray, over an answer's waveform with its fillers lit |
+| `overlay` | A desktop with an overlay in front, beside the captured frame where the overlay isn't there |
+| `orbit-day` | A 24-hour dial with the day's events on inner orbits, a hand at now and a home server below |
+| `console` | Three agents feeding a hub, one WebSocket to a tablet of ring gauges and a network graph |
 | `stack` | Database → API → web → phone, exploded |
 | `armillary` | The toolkit: a ring per `skills` area, a bead per tool, core strengths bright |
 | `commit-graph` | A lane per repository, a dot per commit — `lanes` and `commits` are parameters |

@@ -76,8 +76,8 @@
       "form": {
         "name": "commit-graph",
         "lanes": 14,
-        "commits": 1070,
-        "caption": "Fourteen production repositories, about 1,070 commits since June 2024 — a lane each."
+        "commits": 1230,
+        "caption": "Fourteen production repositories, about 1,230 commits since June 2024 — a lane each."
       }
     },
     "education": {
@@ -124,12 +124,12 @@
   "about": {
     "statement": "I build software end to end — the database, the APIs, the web and mobile UI, the ML models and the deployment. Mostly that means *multi-tenant SaaS* that stays fast, secure and properly isolated, and AI features that cite their sources instead of making things up.",
     "body": [
-      "At **Siga Infotech** (since June 2024) I build and run multi-tenant SaaS platforms for restaurants, UK care homes, staffing agencies, retail and AI — about a thousand commits across fourteen production repositories — and look after the AWS production setup they run on, down to the monthly bill.",
+      "At **Siga Infotech** (since June 2024) I build and run multi-tenant SaaS platforms for restaurants, UK care homes, staffing agencies, retail and AI — more than 1,200 commits across fourteen production repositories — and look after the AWS production setup they run on, down to the monthly bill.",
       "On my own time I trained a graph neural network from scratch to forecast India's air quality, built a knowledge-graph learning app that refuses to hallucinate, an app that turns an Android phone into a PC microphone, and a studio that turns GitHub activity into animated art. I think about failure modes first, and I quite enjoy the hard migrations nobody else wants."
     ],
     "stats": [
       {
-        "value": 1000,
+        "value": 1200,
         "suffix": "+",
         "label": "Commits at Siga Infotech"
       },
@@ -156,7 +156,7 @@
       },
       {
         "label": "Building",
-        "value": "Zynk Suite — staffing SaaS for UK agencies"
+        "value": "Adzy — a multi-tenant CRM & marketing platform"
       },
       {
         "label": "Writing",
@@ -244,23 +244,25 @@
       "context": "Personal",
       "category": "Real-time audio · Cross-platform",
       "year": 2026,
-      "period": "Oct 2026",
+      "period": "Oct 2026 — Now",
       "featured": true,
       "form": {
         "name": "phone-wave",
         "caption": "10 ms Opus frames leaving the phone, through an adaptive jitter buffer, into a virtual microphone on the desktop."
       },
       "cover": "images/work/phone-input/desktop.webp",
-      "summary": "Turns an Android phone into a low-latency microphone for Windows and Linux — over Wi-Fi, USB or Bluetooth — that Discord, Zoom and OBS can pick like any other mic.",
+      "summary": "Turns an Android phone into a low-latency microphone for Windows and Linux — over Wi-Fi, USB or Bluetooth — that Discord, Zoom and OBS can pick like any other mic. Since v1.4 it shares screens both ways, too.",
       "description": [
         "The phone captures and cleans up the audio, compresses it with Opus and streams it to a desktop app, which plays it into a virtual microphone. The computer can stream its own audio back, so the phone doubles as a speaker.",
-        "One Kotlin Multiplatform module shares the wire protocol, jitter buffer, noise suppressor and Compose design system between the phone and desktop apps — about 10,000 lines and 45 unit tests, taken from an empty folder to v1.1.2 with installers and auto-update in two days."
+        "Since v1.4 the two devices also share screens both ways: see and use the phone from the computer, or the computer from the phone — full control over USB or wireless debugging, paired by QR code, with pinch-zoom and two-finger scrolling on the phone.",
+        "One Kotlin Multiplatform module shares the wire protocol, jitter buffer, noise suppressor and Compose design system between the phone and desktop apps — about 10,000 lines and 45 unit tests, taken from an empty folder to v1.1.2 with installers and auto-update in two days. It's now at v1.4.1."
       ],
       "highlights": [
         "A custom UDP audio protocol: 10 ms frames of 48 kHz audio, Opus at 96 kbit/s in low-delay mode, and an **adaptive jitter buffer** (30–250 ms) sized from measured jitter, with packet-loss concealment and fade-outs instead of hard cuts.",
         "Three transports: LAN discovery and QR pairing, USB through TCP-framed `adb reverse`, and Bluetooth RFCOMM over native sockets via JNA — Winsock `AF_BTH` on Windows, BlueZ on Linux.",
         "**No echo in screen shares:** a probe tone showed process loopback leaking the voice into Discord Go Live and OBS at −17.7 dBFS, so the virtual mic is written through WASAPI exclusive mode to bypass the Windows mixer.",
         "Phone as speaker: desktop audio streams back in stereo Opus at 128 kbit/s, captured by process loopback of every app except PhoneInput itself.",
+        "**Two-way screen sharing and control:** the phone's screen on the computer and the computer's on the phone, each side allowing it first, plus auto-mute after a quiet spell and a \"you're muted\" reminder.",
         "Up to 8 phones at once, guided VB-CABLE and PipeWire/PulseAudio setup, and a GitHub Actions pipeline that ships APK, MSI/EXE, DEB and RPM with SHA-256-verified auto-updates."
       ],
       "metrics": [
@@ -277,8 +279,8 @@
           "label": "phones at once"
         },
         {
-          "value": "2 days",
-          "label": "empty folder → v1.1.2"
+          "value": "v1.4.1",
+          "label": "15 releases since Oct 2026"
         }
       ],
       "role": [
@@ -387,15 +389,15 @@
       "id": "readme-templates",
       "title": "README Templates",
       "symbol": "Rt",
-      "client": "Personal — open-source desktop studio",
+      "client": "Personal — open-source desktop studio, on the Microsoft Store",
       "context": "Personal",
       "category": "Desktop · Generative art",
       "year": 2026,
-      "period": "Oct 2026",
+      "period": "Oct 2026 — Now",
       "featured": true,
       "form": {
         "name": "black-hole",
-        "caption": "Singularity, one of the seven templates: a particle per day of contributions, falling into a black hole. On GitHub it’s a plain SVG animated with CSS."
+        "caption": "Singularity, one of the thirteen templates: a particle per day of contributions, falling into a black hole. On GitHub it’s a plain SVG animated with CSS."
       },
       "cover": "images/work/readme-templates/cover.webp",
       "summary": "A desktop studio that turns your GitHub activity into original, animated artwork for your profile README — then publishes it to your profile in one commit.",
@@ -404,16 +406,17 @@
         "Every image is a plain SVG committed to your own repo — nothing depends on an outside service, so nothing breaks later. It runs entirely on your machine: no server, no sign-up, no analytics."
       ],
       "highlights": [
-        "Seven templates, each a data visualisation dressed as a scene — a black hole with one particle per day of contributions, a reef with one coral per week, a dusk city with one tower per day.",
+        "Thirteen templates, each a data visualisation dressed as a scene — a black hole with one particle per day of contributions, a reef with one coral per week, a dusk city with one tower per day — plus five professional designs and Block Party for project READMEs.",
         "Animated with **CSS keyframes inside the SVG** so it survives GitHub's `<img>` tag — no GIFs, no JavaScript, no SMIL — and the resting state is always the final frame, so reduced-motion viewers see the finished picture.",
         "Tokens encrypted with AES-256-GCM under a key derived from a **non-extractable WebCrypto key**, a CSP that only allows the app and `api.github.com`, no file-read capability, and a Rust guard that sends every outside link to the system browser.",
         "Tauri v2 instead of Electron: a ~3 MB installer, NSIS/MSI and deb/rpm/AppImage builds, and a signed auto-updater released by a tag-triggered GitHub Actions workflow.",
+        "On the **Microsoft Store**: presets, social and support badges, and a matching GitHub Sponsors page for every template.",
         "Animations tested headlessly — forced reduced-motion screenshots for the final frame, then filmstrips seeked through `document.getAnimations()` to catch timing bugs."
       ],
       "metrics": [
         {
-          "value": "7",
-          "label": "templates, 6 animated"
+          "value": "13",
+          "label": "templates"
         },
         {
           "value": "~3 MB",
@@ -424,8 +427,8 @@
           "label": "servers, accounts or analytics"
         },
         {
-          "value": "5",
-          "label": "releases, v1.0 → v1.4"
+          "value": "v1.8",
+          "label": "on the Microsoft Store"
         }
       ],
       "role": [
@@ -445,6 +448,10 @@
         "GitHub Actions"
       ],
       "links": [
+        {
+          "label": "Microsoft Store",
+          "url": "https://apps.microsoft.com/detail/9PKHWBM0FP7P"
+        },
         {
           "label": "GitHub",
           "url": "https://github.com/Dr-At0mic/README-Templates"
@@ -539,24 +546,25 @@
       "id": "og-converter",
       "title": "OG Converter",
       "symbol": "Og",
-      "client": "Personal — open-source Windows utility",
+      "client": "Personal — open-source file converter, on the Microsoft Store",
       "context": "Personal",
-      "category": "Desktop · Windows",
+      "category": "Desktop · Windows & Linux",
       "year": 2026,
-      "period": "2026",
+      "period": "Oct 2026 — Now",
       "featured": true,
       "form": {
         "name": "wheel",
         "caption": "Start dragging a file, tap Shift, Ctrl or Alt, and a radial menu opens at the cursor."
       },
-      "summary": "A fully offline Windows file converter: start dragging a file, tap a key, and drop it on a radial menu that opens at the cursor.",
+      "summary": "A fully offline file converter for Windows and Linux (beta): start dragging a file, tap a key, and drop it on a radial menu that opens at the cursor.",
       "description": [
         "OG Converter converts, compresses, edits and encrypts files without opening an app. While you drag a file from File Explorer or a VS Code-style editor, tapping Shift, Ctrl or Alt opens a Convert, Tools or Actions wheel, and the result is saved next to the original. Nothing is uploaded.",
-        "It's a native tray app in C#, .NET 10 and WPF — about 19k lines across ~90 files — that routes each job to FFmpeg, Windows imaging codecs, Office over COM, LibreOffice, headless Edge or managed code, running heavy work in short-lived separate processes."
+        "It's a native tray app in C#, .NET 10 and WPF — about 19k lines across ~90 files — that routes each job to FFmpeg, Windows imaging codecs, Office over COM, LibreOffice, headless Edge or managed code, running heavy work in short-lived separate processes. It's on the Microsoft Store, has a Linux beta, and takes pull requests from the community."
       ],
       "highlights": [
         "Detects the gesture inside another app's drag with **low-level Win32 keyboard and mouse hooks**, and finds the dragged file through Shell COM interfaces in Explorer and **UI Automation** in VS Code-based editors.",
         "Lossless and lossy compression for 10+ file families: TinyPNG-style palette quantization, two-pass target-size video and **automatic GPU encoder detection** (NVENC, Quick Sync, AMF).",
+        "**Remove Background** runs on the device with a bundled U2-Netp model; the wheel also opens from Send To, `--wheel` and file drops, handed to the running instance.",
         "A custom `.ogx` encrypted container with AES-256-GCM or ChaCha20-Poly1305 and Argon2id key derivation, plus AES-256 protection for PDF and Office files.",
         "A plugin system for wheel renderers loaded into a collectible `AssemblyLoadContext`, five built-in themes with synthesized sound packs, and a no-code JSON template format.",
         "A built-in `--test` suite with pixel-level lossless checks and encryption round-trips, and a GitHub Actions pipeline that publishes a checksummed single-file exe."
@@ -596,6 +604,10 @@
       ],
       "links": [
         {
+          "label": "Microsoft Store",
+          "url": "https://apps.microsoft.com/detail/9PMMSR1CGPWG"
+        },
+        {
           "label": "GitHub",
           "url": "https://github.com/Dr-At0mic/og-converter"
         }
@@ -619,7 +631,8 @@
       "summary": "A WhatsApp-first clinic queue for Kerala — patients book by chatting in English or Malayalam, and the waiting room watches the queue move live.",
       "description": [
         "ClinicFlow is a multi-tenant SaaS for clinics. Patients book through a bilingual WhatsApp chatbot; the clinic runs a live token queue that also shows on a waiting-room TV board.",
-        "Under the hood: 15 domain modules, 75 REST endpoints and 23 entities, covered by 80 end-to-end tests, with medical records kept in an append-only, hash-chained ledger."
+        "Under the hood: 15 domain modules, 75 REST endpoints and 23 entities, covered by 80 end-to-end tests, with medical records kept in an append-only, hash-chained ledger.",
+        "In December 2026 it grew into hospitals: hospital and pharmacy modules with TV counter calls, permission-based roles for the platform and each clinic, configurable patient flows, an Enterprise plan, and a choice for every clinic of the shared database or its own."
       ],
       "highlights": [
         "A bilingual booking state machine on WhatsApp interactive lists and buttons — with consent, opt-out and 24-hour-window rules — and **automatic failover to Telegram** via a ports-and-adapters design.",
@@ -777,6 +790,319 @@
         "AWS CDK",
         "Lambda",
         "React"
+      ],
+      "links": [],
+      "gallery": []
+    },
+    {
+      "id": "adzy",
+      "title": "Adzy",
+      "symbol": "Az",
+      "client": "Siga Infotech — CRM & marketing SaaS",
+      "context": "Siga Infotech",
+      "category": "CRM & Marketing SaaS",
+      "year": 2026,
+      "period": "Dec 2026 — Now",
+      "featured": false,
+      "form": {
+        "name": "broadcast",
+        "caption": "One database per workspace, posts flowing out to six social networks, and leads drifting back in to land in it."
+      },
+      "summary": "A multi-tenant CRM and marketing platform — every workspace gets its own database, and posts go out to six social networks from one composer.",
+      "description": [
+        "Adzy brings CRM, lead capture, campaigns and support into one product: companies, people, deals and custom objects; email and calendar sync; forms, landing pages and ad-platform connectors; workflow automation, dashboards and an AI assistant.",
+        "It's a modular monolith — platform code in a kernel, 19 business modules beside it — with a NestJS 11 API, one React/Vite web app that serves the workspace, Super Admin and System Admin consoles, and an Expo mobile app."
+      ],
+      "highlights": [
+        "**Database per workspace** behind a control-plane database that holds admins, plans, subscriptions and the workspace → database routing; PgBouncer in transaction mode in production.",
+        "Social publishing to six networks, a drag-and-drop landing-page builder, and custom lists that back fields, ticket categories and quote pricing.",
+        "Telephony, a shared inbox, sales pipelines, quotes, support tickets and compliance modules, closed in waves against a competitor gap list.",
+        "A tenant portal tuned from 375 px phones to 2K screens, with drag-to-reorder navigation and subscriptions billed through Razorpay."
+      ],
+      "metrics": [
+        {
+          "value": "19",
+          "label": "business modules"
+        },
+        {
+          "value": "6",
+          "label": "social networks"
+        },
+        {
+          "value": "3",
+          "label": "consoles from one web app"
+        }
+      ],
+      "role": [
+        "Backend",
+        "Architecture",
+        "Frontend"
+      ],
+      "stack": [
+        "NestJS 11",
+        "TypeORM",
+        "PostgreSQL",
+        "PgBouncer",
+        "Valkey / Redis",
+        "React",
+        "Vite",
+        "Expo",
+        "Razorpay"
+      ],
+      "links": [],
+      "gallery": []
+    },
+    {
+      "id": "floatpro-observability",
+      "title": "FloatPro Observability",
+      "symbol": "Ob",
+      "client": "Siga Infotech — production observability",
+      "context": "Siga Infotech",
+      "category": "Observability",
+      "year": 2026,
+      "period": "Oct 2026 — Nov 2026",
+      "featured": false,
+      "form": {
+        "name": "trace-waterfall",
+        "caption": "A request's trace as a waterfall — a bar per span — with an uptime probe's pulse above it and the slow span where an alert fired."
+      },
+      "summary": "Production observability for FloatPro: logs, metrics and traces on Grafana LGTM, uptime probes, alerts, and Grafana behind MFA.",
+      "description": [
+        "A self-hosted Grafana LGTM stack (Loki, Grafana, Tempo, Mimir) with Grafana Alloy collecting from the FloatPro services, fronted by Caddy and deployed with GitHub Actions.",
+        "A small control app runs the stack's settings, probes and archive, so the team can change them without touching the server."
+      ],
+      "highlights": [
+        "Grafana behind **Authelia MFA** (password + TOTP), with users managed from the control app.",
+        "Uptime probes with per-kind intervals and a fast re-check of failing targets, sized to stay inside the free tier.",
+        "Alerts and a dashboard row for the running-orders websockets, plus a database agent pushing Postgres metrics from the DB hosts.",
+        "Logs archived to S3 past Loki's retention, with a test button that uploads, verifies, reads back and lists a test object."
+      ],
+      "metrics": [
+        {
+          "value": "4",
+          "label": "signals: logs, metrics, traces, probes"
+        },
+        {
+          "value": "MFA",
+          "label": "in front of Grafana"
+        }
+      ],
+      "role": [
+        "DevOps",
+        "Observability"
+      ],
+      "stack": [
+        "Grafana",
+        "Loki",
+        "Tempo",
+        "Mimir",
+        "Grafana Alloy",
+        "OpenTelemetry",
+        "Authelia",
+        "Caddy",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "links": [],
+      "gallery": []
+    },
+    {
+      "id": "pitchposture",
+      "title": "PitchPosture",
+      "symbol": "Pp",
+      "client": "Personal — open-source interview coach",
+      "context": "Personal",
+      "category": "Desktop · On-device AI",
+      "year": 2026,
+      "period": "Nov 2026 — Now",
+      "featured": false,
+      "form": {
+        "name": "pose",
+        "caption": "Pose landmarks the way MediaPipe sees them, a gaze ray to the camera, and the answer's waveform with its filler words lit."
+      },
+      "summary": "A local-first interview and communication coach for Windows and Linux — it watches posture and eye contact, hears fillers and pace, and coaches you afterwards. Nothing leaves the computer.",
+      "description": [
+        "PitchPosture runs alongside real Google Meet, Teams or Zoom interviews and practice sessions. While you talk it tracks posture, eye contact, filler words, pace and vocal tone, and gives quiet nudges only when a problem lasts.",
+        "Afterwards you get an interactive playback review: every sentence under the question it answered, better wording where it's weak, and a coaching report from a local LLM — or a rule-based one when no model is running."
+      ],
+      "highlights": [
+        "**MediaPipe Pose + Face Landmarker** at ~5 fps, calibrated to you: slouching, tech neck, uneven shoulders, fidgeting and looking away, each with a hold time and a cooldown.",
+        "Verbatim transcription with **faster-whisper** that keeps the \"um\"s and false starts, with word-level timestamps; the other side of the call is split by voice with pyannote + CAM++ via sherpa-onnx.",
+        "Practice mode reads your questions aloud offline; per-role profiles keep résumés and job descriptions in a local SQLite vector store with an on-device bge-small embedding model.",
+        "Coaching through Ollama or any OpenAI-compatible local server, reviewed answer by answer so even small CPU models cover a long session."
+      ],
+      "metrics": [
+        {
+          "value": "0",
+          "label": "bytes of audio or video uploaded"
+        },
+        {
+          "value": "~5 fps",
+          "label": "pose tracking"
+        }
+      ],
+      "role": [
+        "Solo developer",
+        "Design",
+        "ML"
+      ],
+      "stack": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "Python",
+        "MediaPipe",
+        "faster-whisper",
+        "sherpa-onnx",
+        "Ollama",
+        "SQLite"
+      ],
+      "links": [],
+      "gallery": []
+    },
+    {
+      "id": "aide",
+      "title": "Aide",
+      "symbol": "Ai",
+      "client": "Personal — a chief of staff on the phone",
+      "context": "Personal",
+      "category": "Android · Home server · MCP",
+      "year": 2026,
+      "period": "Nov 2026 — Now",
+      "featured": false,
+      "form": {
+        "name": "orbit-day",
+        "caption": "The day as an orbit: a 24-hour ring, events on inner orbits, a hand at now — and the home server below, syncing whenever it's reachable."
+      },
+      "summary": "A personal chief of staff: an offline-first Android app for phone and tablet, an always-on home server behind it, and Claude able to manage it over MCP.",
+      "description": [
+        "Aide keeps the day organised, protects your time, prepares you for meetings and makes sure nothing slips. The phone and tablet apps keep a full encrypted local copy and sync with the home server when they can reach it.",
+        "The server pulls in Google Calendar, Gmail (read-only), Plane and Twenty CRM, transcribes with Whisper, plans with the Claude API, and exposes everything to Claude Desktop, Claude Code and claude.ai over MCP."
+      ],
+      "highlights": [
+        "The ORBIT UI: hand-drawn Canvas views in plain Kotlin, the day drawn as a dial instead of a list.",
+        "**Hybrid-logical-clock sync** between the devices and the server, so edits made offline merge cleanly.",
+        "A FastAPI server on SQLite in WAL mode with background jobs and approvals — Aide asks before it acts on anything that matters.",
+        "Shipped as a Docker Compose stack with ntfy for push notifications and a systemd service on Ubuntu."
+      ],
+      "metrics": [
+        {
+          "value": "2",
+          "label": "apps: phone and tablet"
+        },
+        {
+          "value": "MCP",
+          "label": "managed from Claude"
+        }
+      ],
+      "role": [
+        "Solo developer",
+        "Android",
+        "Backend"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "FastAPI",
+        "SQLite",
+        "Alembic",
+        "Claude API",
+        "Whisper",
+        "MCP",
+        "Docker"
+      ],
+      "links": [],
+      "gallery": []
+    },
+    {
+      "id": "pulse",
+      "title": "Pulse",
+      "symbol": "Pl",
+      "client": "Personal — open-source LAN monitor",
+      "context": "Personal",
+      "category": "Monitoring · Android",
+      "year": 2026,
+      "period": "Nov 2026 — Now",
+      "featured": false,
+      "form": {
+        "name": "console",
+        "caption": "Agents on every machine push to a hub; one WebSocket carries it all to the tablet, where each metric is a ring gauge."
+      },
+      "summary": "Real-time telemetry from every machine on a home network, streamed to a wall-mounted Android tablet that looks like a spaceship's system console.",
+      "description": [
+        "Small Python agents sample CPU, RAM, disk, network, temperature, GPU and process telemetry once a second and push it to a hub, which keeps the latest snapshot and a short history per machine.",
+        "One WebSocket carries everything to the tablet app, where every gauge, graph and bar is a hand-drawn Canvas view. Open source under GPL-3.0."
+      ],
+      "highlights": [
+        "Agents for Windows and Linux on `psutil`, installed with their own private virtualenvs so the system Python stays untouched.",
+        "A hub that holds a 120-sample ring per device and fans one WebSocket out to the console.",
+        "A Kotlin tablet app with no AndroidX at all — plain framework Views, drawn by hand."
+      ],
+      "metrics": [
+        {
+          "value": "1 s",
+          "label": "sampling"
+        },
+        {
+          "value": "1",
+          "label": "WebSocket for every machine"
+        }
+      ],
+      "role": [
+        "Solo developer",
+        "Design"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Python",
+        "psutil",
+        "WebSockets"
+      ],
+      "links": [
+        {
+          "label": "Sponsor",
+          "url": "https://github.com/sponsors/Dr-At0mic"
+        }
+      ],
+      "gallery": []
+    },
+    {
+      "id": "overag",
+      "title": "Overag",
+      "symbol": "Ov",
+      "client": "Personal — capture-proof overlay",
+      "context": "Personal",
+      "category": "Desktop · Windows & Linux",
+      "year": 2026,
+      "period": "Nov 2026",
+      "featured": false,
+      "form": {
+        "name": "overlay",
+        "caption": "Your desktop with the overlay in front of it — and the frame the screen share captures, where the overlay isn't there."
+      },
+      "summary": "A private, always-on-top overlay for Windows and Linux that screen shares, recordings and screenshots can't see.",
+      "description": [
+        "Overag puts a styled overlay over everything else, with a control panel to place and style it. On Windows it's excluded from screen capture, so viewers of a share see only the desktop behind it.",
+        "It leaves no footprint: no taskbar entry, no Alt+Tab, no tray icon — the control panel shows in the taskbar only while it's open."
+      ],
+      "highlights": [
+        "`SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)` through Electron's content protection on Windows 10 2004+, with the control panel shielded too by default.",
+        "Tool-window styling so the overlay never appears in the taskbar or Alt+Tab."
+      ],
+      "metrics": [
+        {
+          "value": "0",
+          "label": "taskbar or tray footprint"
+        }
+      ],
+      "role": [
+        "Solo developer"
+      ],
+      "stack": [
+        "Electron",
+        "JavaScript",
+        "Win32"
       ],
       "links": [],
       "gallery": []
@@ -1304,15 +1630,16 @@
       "role": "Software Engineer",
       "company": "Siga Infotech",
       "location": "Kerala",
-      "description": "Building and running multi-tenant SaaS products end to end — database architecture, APIs, admin portals, Flutter apps and the AWS production infrastructure they run on. About 1,070 commits across 14 production repositories.",
+      "description": "Building and running multi-tenant SaaS products end to end — database architecture, APIs, admin portals, Flutter apps and the AWS production infrastructure they run on. About 1,230 commits across 14 production repositories.",
       "highlights": [
         "**FloatPro / Zynk / EasyDine (restaurant POS, UK):** designed the PAC authorization system, built subscriptions and billing, food-safety compliance and the HR/payroll suite, a multi-agent text-to-SQL assistant and an API key gateway; led the Express → NestJS 11 migration.",
         "**CareRez (care homes, UK):** founded the backend — database-per-tenant on Sequelize, RBAC, MAR sheet APIs and a resident finance ledger — and moved it to serverless with AWS CDK.",
         "**Zynk Suite (staffing, UK):** bootstrapped the NestJS platform with capacity-aware tenant placement, built the Client Portal identity system and migrated 2,564 files from Next.js to Vite.",
         "**AI Hub (AI SaaS):** Gemini text/image/video, hand-built pgvector RAG, a credit-wallet billing engine, a full Express → NestJS port and a Python FastAPI control plane.",
+        "**Adzy (CRM & marketing SaaS):** building a multi-tenant CRM and marketing platform — one database per workspace, social publishing to six networks, a landing-page builder and Razorpay subscriptions.",
         "**Subscription Service:** designed and built an app-agnostic billing microservice with proration, dues and tax-aware invoicing.",
         "**Siga POS (retail, India):** loyalty engine and GSTR-1/2/3B reporting with JSON, PDF and Excel export.",
-        "**Cloud & production (AWS):** deploy and run production workloads on AWS Lambda, EC2 and Lightsail — with API Gateway, S3, CloudFront, CDK and GitHub Actions pipelines — and own cost analysis and optimisation of the production infrastructure."
+        "**Cloud & production (AWS):** deploy and run production workloads on AWS Lambda, EC2 and Lightsail — with API Gateway, S3, CloudFront, CDK and GitHub Actions pipelines — run a Grafana LGTM observability stack behind MFA, and own cost analysis and optimisation of the production infrastructure."
       ],
       "url": "https://sigainfotech.com/"
     },
@@ -1364,7 +1691,7 @@
       "score": "78.28",
       "scoreUnit": "%",
       "result": "First Class",
-      "detail": "Major project 88/100 · comprehensive viva 90/100. Breathe, Easy Learn, ClinicFlow and FleetBooks were built here.",
+      "detail": "Major project 88/100 · comprehensive viva 90/100. Degree awarded November 2026. Breathe, Easy Learn, ClinicFlow and FleetBooks were built here.",
       "level": "degree"
     },
     {
@@ -1526,7 +1853,7 @@
     "colophon": "Designed & built in Thiruvananthapuram. Set in Archivo, Instrument Serif and Martian Mono. Every shape on this page is drawn by code from one field of particles."
   },
   "resume": {
-    "summary": "Full-stack engineer who builds products end to end — database, APIs, web and mobile UI, ML models and deployment. At Siga Infotech (Jun 2024 – present) I build and run multi-tenant SaaS platforms across restaurant POS, UK care homes, UK staffing agencies, AI SaaS and retail POS (~1,070 commits, 14 production repositories), and manage their AWS production deployments on Lambda, EC2 and Lightsail, including cost analysis and optimisation. Strongest in database-per-tenant architecture, permission and identity systems, security hardening, and practical AI: RAG, guarded LLM pipelines and on-device ML.",
+    "summary": "Full-stack engineer who builds products end to end — database, APIs, web and mobile UI, ML models and deployment. At Siga Infotech (Jun 2024 – present) I build and run multi-tenant SaaS platforms across restaurant POS, UK care homes, UK staffing agencies, AI SaaS and retail POS (~1,230 commits, 14 production repositories), and manage their AWS production deployments on Lambda, EC2 and Lightsail, including cost analysis and optimisation. Strongest in database-per-tenant architecture, permission and identity systems, security hardening, and practical AI: RAG, guarded LLM pipelines and on-device ML.",
     "projects": [
       "breathe",
       "easy-learn",
