@@ -1,17 +1,15 @@
-// Builds the Atomic brand files from the site itself.
+// Builds the brand files from the site itself: every one of them is a photograph of the real light.
 //
 //   npm run brand
 //
 // Writes:
-//   public/favicon.svg        the mark on a soot tile — arsenic's six 4p lobes, seen down the diagonal
-//   public/brand/mark.svg     the same mark, no tile, for dark backgrounds
-//   public/brand/avatar.png   1024² profile picture: the hero's electron cloud, rendered by the site
-//   public/brand/atom.png     1600² the same, larger, for slides or a banner
+//   public/favicon.svg        അ, the first letter of the name, in sunlight (a small PNG in an SVG wrapper)
+//   public/brand/avatar.png   1024² the same, for profile pictures
+//   public/brand/face.png     1024² the portrait in sunlight
 //   public/og.png             1200×630 link preview (index.html points at it)
 //
-// The PNGs are taken from the real page: the tool starts Vite, opens the site in Chrome or Edge
-// (found automatically, or set CHROME_PATH) with WebGL on, waits for the particles to settle and
-// takes the picture — so they need a network connection for the fonts.
+// The tool starts Vite, opens the site in Chrome or Edge (found automatically, or set CHROME_PATH)
+// with WebGL on, and waits for the water to settle. It needs a network connection for the font.
 
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -21,89 +19,92 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const data = JSON.parse(readFileSync(join(root, 'data.json'), 'utf8'));
 const out = join(root, 'public/brand');
 mkdirSync(out, { recursive: true });
+const initial = (data.hero.lightMalayalam?.[0] || data.hero.light[0]).slice(0, 1);
 
-/* ---------- the mark: six teardrop lobes, phases alternating, around a nucleus ---------- */
-const GOLD = '#F4B52F';
-const BONE = '#ECE7DC';
-const SOOT = '#0B0A09';
-const lobe = 'M0 -7C8.6 -13 9.6 -31 0 -40C-9.6 -31 -8.6 -13 0 -7Z';
-const mark = (tile) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="512" height="512">
-  <title>${data.profile.name} — mark</title>
-  ${tile ? `<rect x="-50" y="-50" width="100" height="100" rx="22" fill="${SOOT}"/>` : ''}
-  <g transform="rotate(16) scale(${tile ? 1 : 1.18})">
-    ${Array.from({ length: 6 }, (_, i) => `<path d="${lobe}" transform="rotate(${i * 60})" fill="${i % 2 ? GOLD : BONE}" fill-opacity="${i % 2 ? 0.95 : 0.88}"/>`).join('\n    ')}
-    <circle r="4.2" fill="${BONE}"/>
-  </g>
-</svg>
-`;
-writeFileSync(join(root, 'public/favicon.svg'), mark(true));
-writeFileSync(join(out, 'mark.svg'), mark(false));
-console.log('✓ public/favicon.svg, public/brand/mark.svg');
-
-/* ---------- PNGs, rendered by the site ---------- */
-function findBrowser() {
-  const local = process.env.LOCALAPPDATA || '';
-  return [
-    process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH,
-    'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-    local && join(local, 'Google/Chrome/Application/chrome.exe'),
-    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-    '/usr/bin/microsoft-edge',
-  ]
-    .filter(Boolean)
-    .find((p) => existsSync(p));
-}
-
-const executablePath = findBrowser();
+const local = process.env.LOCALAPPDATA || '';
+const executablePath = [
+  process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  local && join(local, 'Google/Chrome/Application/chrome.exe'),
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/usr/bin/microsoft-edge',
+]
+  .filter(Boolean)
+  .find((p) => existsSync(p));
 if (!executablePath) {
-  console.warn('! No Chrome/Edge found, so no PNGs this time. Set CHROME_PATH and run again.');
-  process.exit(0);
+  console.error('No Chrome or Edge found. Set CHROME_PATH and run this again.');
+  process.exit(1);
 }
 
-// only the field: no text, no HUD, no grain
-const bare = 'main, .nav, .hud, .contact, .grain, .markers, .boot { visibility: hidden !important; }';
-// the hero without the chrome around it, its name sized for a 630px-tall card
-const og = `.nav, .hud, .grain, .markers, .boot, .hero__top, .hero__fig, .hero__foot, .hero__spec, .hero__note { visibility: hidden !important; }
-  .hero { min-height: 630px !important; padding-bottom: 44px !important; }
-  .hero__name { font-size: 150px !important; }
-  .hero__intro { padding-top: 0 !important; }`;
+// the patch fills the frame, with a little shade round it; no text, no eave
+const bare = (inset) => `
+  .eave, .hero__foot { visibility: hidden !important; }
+  .hero { padding: 0 !important; }
+  .hero__sun { position: absolute !important; inset: ${inset} !important; margin: 0 !important; height: auto !important; max-height: none !important; }`;
+const card = `
+  .eave, .hero__side { visibility: hidden !important; }
+  .hero { padding-top: 0 !important; }
+  .hero__sun { margin: 34px 70px 0 !important; }
+  .hero__foot { display: block !important; padding-block: 18px 30px !important; }
+  .hero__intro { font-size: 27px !important; max-width: none !important; padding-left: 74px !important; max-width: 1060px !important; }`;
 
 const shots = [
-  { file: join(out, 'avatar.png'), w: 1024, h: 1024, css: bare, scale: 1.1 },
-  { file: join(out, 'atom.png'), w: 1600, h: 1600, css: bare, scale: 1.1 },
-  { file: join(root, 'public/og.png'), w: 1200, h: 630, css: og },
+  { name: 'icon', w: 256, h: 256, css: bare('9%'), light: { text: initial }, scale: 2, shrink: [128, 128] },
+  { name: 'avatar', file: join(out, 'avatar.png'), w: 1024, h: 1024, css: bare('12%'), light: { text: initial } },
+  { name: 'face', file: join(out, 'face.png'), w: 1024, h: 1024, css: bare('7%'), light: data.sections.about.light },
+  { name: 'card', file: join(root, 'public/og.png'), w: 1200, h: 630, css: card, light: { text: data.hero.light }, scale: 2, shrink: [1200, 630] },
 ];
 
 const { createServer } = await import('vite');
 const server = await createServer({ root, logLevel: 'error', server: { port: 0 } });
 await server.listen();
 const url = server.resolvedUrls.local[0];
-
 const { default: puppeteer } = await import('puppeteer-core');
 const args = ['--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
 const browser = await puppeteer.launch({ executablePath, headless: true, args });
 try {
   for (const s of shots) {
     const page = await browser.newPage();
-    await page.setViewport({ width: s.w, height: s.h, deviceScaleFactor: 1 });
-    await page.goto(url, { waitUntil: 'networkidle0' });
+    await page.evaluateOnNewDocument(() => sessionStorage.setItem('seen', '1'));
+    await page.setViewport({ width: s.w, height: s.h, deviceScaleFactor: s.scale || 1 });
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForFunction(() => window.ready, { timeout: 20000 });
     await page.addStyleTag({ content: s.css });
-    // centre the atom for the square renders
-    if (s.scale) await page.evaluate((scale) => Object.assign(document.querySelector('.hero').dataset, { shift: '0', scale: String(scale) }), s.scale);
-    if (!(await page.evaluate(() => !document.documentElement.classList.contains('no-webgl')))) throw new Error('WebGL is unavailable in this browser, so the field cannot be rendered.');
-    // the boot count, the big bang, and a moment for the shape to settle
-    await page.waitForFunction(() => document.documentElement.classList.contains('is-booted'), { timeout: 20000 });
-    await new Promise((r) => setTimeout(r, 4200));
-    await page.screenshot({ path: s.file, clip: { x: 0, y: 0, width: s.w, height: s.h } });
+    await page.evaluate((light) => {
+      window.court.resize();
+      window.director.measure();
+      const sun = window.director.find(document.getElementById('name'));
+      sun.light = light;
+      window.director.relight();
+    }, s.light);
+    await new Promise((r) => setTimeout(r, 4500));
+    let png = await page.screenshot();
     await page.close();
-    console.log(`✓ ${s.file.slice(root.length + 1).replace(/\\/g, '/')}`);
+    if (s.shrink) {
+      const [w, h] = s.shrink;
+      const small = await browser.newPage();
+      await small.setViewport({ width: w, height: h });
+      await small.setContent(`<body style="margin:0"><img width="${w}" height="${h}" src="data:image/png;base64,${Buffer.from(png).toString('base64')}">`);
+      png = await small.screenshot();
+      await small.close();
+    }
+    if (s.file) writeFileSync(s.file, png);
+    else {
+      // the privacy pages link to favicon.svg, so the icon keeps that name
+      const b64 = Buffer.from(png).toString('base64');
+      writeFileSync(
+        join(root, 'public/favicon.svg'),
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>${data.profile.name}</title><clipPath id="c"><rect width="128" height="128" rx="26"/></clipPath><image clip-path="url(#c)" width="128" height="128" href="data:image/png;base64,${b64}"/></svg>\n`,
+      );
+    }
+    console.log(`✓ ${s.name}`);
   }
 } finally {
   await browser.close();

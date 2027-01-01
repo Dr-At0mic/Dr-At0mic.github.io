@@ -1,139 +1,143 @@
-import 'lenis/dist/lenis.css';
 import './style.css';
-
-// ✏️  All the words, links and images live in data.json — edit that file, not this one.
+import Lenis from 'lenis';
 import data from '../data.json';
+import { render } from './render.js';
+import { createCourt } from './light/engine.js';
+import { createLibrary } from './light/library.js';
+import { palmShadow } from './light/leaves.js';
+import { createDirector } from './director.js';
+import { createSound } from './ui/sound.js';
+import { paintAll } from './ui/paint.js';
+import { initCase } from './ui/case.js';
+import { initControls } from './ui/controls.js';
 
-import { renderApp, formOf } from './render.js';
-import { state, fontsReady } from './modules/core.js';
-import { initSmooth, scrollToTarget } from './modules/smooth.js';
-import { initReveal, revealHero } from './modules/reveal.js';
-import { initType } from './modules/type.js';
-import { initDirector } from './modules/director.js';
-import { initCase } from './modules/case.js';
-import { initTrace } from './modules/trace.js';
-import { initSound } from './modules/sound.js';
-import { bootCount, initClock, initMenu, initPreviews, initCopy, initGrain, initMagnetic, initNavSpy, initPointer } from './modules/ui.js';
+document.title = data.site.title;
+document.querySelector('meta[name="description"]').content = data.site.description;
+document.getElementById('app').innerHTML = render(data);
 
 const root = document.documentElement;
-const site = data.site || {};
+// private windows can refuse storage; the opening just plays again
+const visited = {
+  get: () => {
+    try {
+      return !!sessionStorage.getItem('seen');
+    } catch {
+      return false;
+    }
+  },
+  set: () => {
+    try {
+      sessionStorage.setItem('seen', '1');
+    } catch {}
+  },
+};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
+const modest = touch || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
-root.classList.add('js', 'is-booting');
-document.title = site.title || data.profile.name;
-document.querySelector('meta[name="description"]')?.setAttribute('content', site.description || '');
+if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
-document.getElementById('app').innerHTML = renderApp(data);
+const lenis = still ? null : new Lenis({ lerp: 0.11, autoRaf: false, anchors: false });
+const scrollTo = (target, opts = {}) => (lenis ? lenis.scrollTo(target, { duration: 1.6, ...opts }) : typeof target === 'number' ? window.scrollTo(0, target) : target.scrollIntoView());
 
-// Always start at the top so the intro plays properly (deep links are restored after).
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-const startHash = location.hash;
-scrollTo(0, 0);
-
-// Every formation the page can show: the section anchors, plus each project's (for its case study).
-function formsOnPage() {
-  const names = [...document.querySelectorAll('[data-form]')].map((el) => el.dataset.form);
-  for (const p of data.projects || []) {
-    const f = formOf(p.form);
-    if (f) names.push(f.name);
-  }
-  return names;
+let court = null;
+try {
+  court = createCourt(document.getElementById('court'), { still, tier: modest ? 2 : 0, cells: modest ? 256 : 512 });
+} catch (e) {
+  console.error(e);
 }
 
-// Extra keys on a `form` object in data.json are that formation's parameters.
-function formParams() {
-  const params = { armillary: { groups: data.skills || [] } };
-  const all = [data.hero?.form, ...Object.values(data.sections || {}).map((s) => s?.form), ...(data.projects || []).map((p) => p.form)];
-  for (const f of all) {
-    if (!f || typeof f !== 'object' || !f.name) continue;
-    const { name, caption, ...rest } = f;
-    params[name] = { ...(params[name] || {}), ...rest };
-  }
-  return params;
-}
+if (!court) {
+  // no WebGL 2: the page still reads, painted rather than lit
+  root.classList.add('no-light');
+  paintAll();
+  const raf = (t) => (lenis?.raf(t), requestAnimationFrame(raf));
+  requestAnimationFrame(raf);
+  initControls({ data, scrollTo, lenis });
+  initCase({ data, lenis });
+} else {
+  const sound = createSound();
+  const library = createLibrary(court);
+  const director = createDirector({ court, library, still, sound });
+  court.setLeaf(palmShadow());
+  const controls = initControls({ data, director, court, scrollTo, lenis, sound, still });
+  const openCase = initCase({ data, director, lenis });
 
-// The portrait formation is sampled from the 3D bust that tools/portrait/make_portrait3d.py bakes
-// into one image (brightness, front depth, back depth).
-function loadBust(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      const w = img.naturalWidth;
-      const h = img.naturalHeight;
-      const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      g.drawImage(img, 0, 0, w, h);
-      resolve({ data: g.getImageData(0, 0, w, h).data, width: w, height: h });
-    };
-    img.onerror = () => resolve(null);
-    img.src = src;
+  // if the graphics card drops us, carry on as the painted page
+  document.getElementById('court').addEventListener('webglcontextlost', () => {
+    root.classList.add('no-light');
+    root.classList.remove('is-opening');
+    paintAll();
   });
+
+  const rays = document.querySelector('[data-rays]');
+  const count = () => rays && (rays.textContent = court.rays.toLocaleString('en'));
+
+  let last = 0;
+  let slow = 0;
+  let seen = 0;
+  const loop = (t) => {
+    requestAnimationFrame(loop);
+    lenis?.raf(t);
+    const dt = last ? (t - last) / 1000 : 1 / 60;
+    last = t;
+    director.frame(Math.min(dt, 0.1), window.scrollY);
+    court.frame(dt);
+    // if this machine can't keep up, draw less rather than slower
+    if (dt < 0.2 && ++seen > 40) {
+      slow += dt;
+      if (seen === 110) {
+        if (slow / 70 > 1 / 42 && court.tier < court.tiers - 1) {
+          court.setTier(court.tier + 1);
+          count();
+        }
+        seen = slow = 0;
+      }
+    }
+  };
+
+  const atTop = window.scrollY < 40 && !location.hash;
+  // a first visit opens on the name in Malayalam, seen from inside the light
+  const film = atTop && !still && !visited.get();
+  root.classList.toggle('is-opening', film);
+
+  const start = async () => {
+    director.measure();
+    const name = director.find(document.getElementById('name'));
+    if (film) {
+      name.light = { text: data.hero.lightMalayalam || data.hero.light };
+      await director.first(name);
+      director.open(() => controls.script(false));
+      visited.set();
+    } else if (atTop) await director.first(name);
+    count();
+    requestAnimationFrame(loop);
+    openCase();
+    window.ready = true;
+    director.prepare();
+  };
+  start();
+
+  let timer = 0;
+  const resized = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      court.resize();
+      director.measure();
+      director.relight();
+    }, 120);
+  };
+  // phones resize as their toolbar slides away; only a real change matters
+  let w = innerWidth;
+  let h = innerHeight;
+  addEventListener('resize', () => {
+    if (touch && innerWidth === w && Math.abs(innerHeight - h) < 130) return;
+    w = innerWidth;
+    h = innerHeight;
+    resized();
+  });
+  new ResizeObserver(() => director.measure()).observe(document.getElementById('main'));
+  document.fonts.ready.then(() => director.measure());
+
+  if (import.meta.env.DEV) Object.assign(window, { court, director, lenis });
 }
-
-const preloader = site.preloader !== false && !state.reduced;
-
-initSmooth();
-initGrain();
-initClock(data.profile.timezone);
-initCopy();
-initNavSpy();
-initReveal();
-initType();
-initTrace();
-initSound();
-initMagnetic();
-
-const hasWebGL = (() => {
-  try {
-    return !!document.createElement('canvas').getContext('webgl2');
-  } catch {
-    return false;
-  }
-})();
-if (!hasWebGL) root.classList.add('no-webgl');
-
-// The particle engine (three.js) is by far the heaviest part of the page, so it loads on its
-// own — alongside the fonts, and not at all on a device without WebGL 2.
-async function startField() {
-  if (!hasWebGL) return {};
-  try {
-    const { createField } = await import('./modules/field.js');
-    const field = createField(document.querySelector('.field'), { forms: formsOnPage(), params: formParams() });
-    const director = initDirector(field, { hud: document.querySelector('.hud'), layer: document.querySelector('.markers'), boot: preloader });
-    return { field, director };
-  } catch (err) {
-    console.warn('The particle field is unavailable on this device:', err);
-    root.classList.add('no-webgl');
-    return {};
-  }
-}
-
-(async () => {
-  state.lenis?.stop();
-  const [{ field = null, director = null }] = await Promise.all([startField(), fontsReady()]);
-
-  initMenu(director);
-  initPreviews(director);
-  initPointer(field);
-  const route = initCase(data.projects, data.experience, director);
-
-  const bust = formParams().portrait?.src || 'images/portrait-3d.png';
-  if (field?.has('portrait')) loadBust(bust).then((img) => img && field.provide('portrait', { img }));
-
-  // Handy while editing: the parsed data and the field are in the console as `portfolio`.
-  if (import.meta.env.DEV) window.portfolio = { data, state, field, director };
-
-  if (preloader && field) await bootCount(field.count);
-  root.classList.remove('is-booting');
-  root.classList.add('is-booted');
-  state.lenis?.start();
-  director?.intro(preloader ? 2.8 : 0);
-  revealHero();
-  if (startHash.startsWith('#/work/')) route?.();
-  else if (startHash.length > 1) {
-    const target = document.getElementById(decodeURIComponent(startHash.slice(1)));
-    if (target) setTimeout(() => scrollToTarget(target), 700);
-  }
-})();

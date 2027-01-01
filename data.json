@@ -2,8 +2,7 @@
   "site": {
     "title": "Anandhu Suresh — Full-Stack Software Engineer",
     "description": "Full-stack engineer building multi-tenant SaaS, secure APIs, Flutter and React apps, and practical AI — from the database to the phone. Based in Thiruvananthapuram, Kerala.",
-    "accent": "#9A5B3F",
-    "preloader": true
+    "accent": "#9A5B3F"
   },
   "profile": {
     "name": "Anandhu Suresh",
@@ -20,107 +19,82 @@
     "availability": "Open to interesting roles & problems"
   },
   "hero": {
-    "eyebrow": "Portfolio — Full-stack engineer, Kerala",
+    "light": [
+      "Anandhu",
+      "Suresh"
+    ],
+    "lightMalayalam": [
+      "അനന്തു",
+      "സുരേഷ്"
+    ],
     "intro": "I build *multi-tenant SaaS*, {secure} APIs, Flutter & React apps and practical AI — from the database all the way to the phone.",
-    "note": "yes — I trained the GNN myself too",
-    "form": {
-      "name": "atom",
-      "caption": "As — my initials, and the symbol for arsenic, element 33. Its electron cloud, sampled from the real orbitals: 2 · 8 · 18 · 5. Move through it to disturb it; click to send a pulse."
-    }
+    "hint": "That’s sunlight, bent by water. Touch it."
   },
   "sections": {
     "about": {
-      "label": "The maker",
       "nav": "About",
-      "form": {
-        "name": "portrait",
-        "src": "images/portrait-3d.png",
-        "caption": "The maker, rebuilt in 3D from one photograph — a depth model for the shape, a matting model for the edges — and assembled from the same particles as everything else here."
+      "hour": 8.5,
+      "light": {
+        "image": "images/portrait-3d.png",
+        "caption": "Me, in sunlight. Made from one photograph."
       }
     },
     "work": {
-      "label": "Work",
       "nav": "Work",
-      "title": "Things I’ve *built*",
-      "aside": "Products I’ve designed and built — at Siga Infotech and on my own. The particles behind each one are drawn from how it actually works. Open any of them for the full story."
+      "hour": 9.5,
+      "title": "Things I’ve built",
+      "aside": "Products I’ve designed and built, at Siga Infotech and on my own. The sun draws each one from how it actually works."
     },
     "archive": {
-      "label": "Also built",
-      "title": "More *work*",
+      "hour": 15.5,
+      "title": "More work",
       "aside": "Platforms, client work and tools."
     },
     "services": {
-      "label": "Brought in for",
-      "title": "What I’m *brought in for*",
+      "hour": 16.3,
+      "title": "What I’m brought in for",
       "aside": "The problems I’m usually handed.",
-      "form": {
-        "name": "stack",
-        "caption": "The stack, exploded: database, API, web, phone. I work on every layer."
+      "rain": true,
+      "light": {
+        "figure": "ends",
+        "caption": "From the database to the phone, and everything in between."
       }
     },
     "skills": {
-      "label": "Toolkit",
       "nav": "Toolkit",
-      "title": "The *toolkit*",
-      "aside": "What everything here is built from. The bright ones are where I’m strongest.",
-      "form": {
-        "name": "armillary",
-        "caption": "One ring per area, one bead per tool. The bright beads are where I’m strongest."
-      }
+      "hour": 17,
+      "title": "The toolkit",
+      "aside": "Pick any of them and the light will spell it. The bright ones are where I’m strongest."
     },
     "experience": {
-      "label": "Experience",
       "nav": "Experience",
-      "title": "Where I’ve *worked*",
-      "highlightsTitle": "Achievements",
-      "form": {
-        "name": "commit-graph",
-        "lanes": 14,
-        "commits": 1230,
-        "caption": "Fourteen production repositories, about 1,230 commits since June 2024 — a lane each."
-      }
+      "hour": 17.8,
+      "title": "Where I’ve worked",
+      "highlightsTitle": "Achievements"
     },
     "education": {
-      "label": "Education",
-      "title": "Where I *studied*",
+      "hour": 18.6,
+      "title": "Where I studied",
       "languagesTitle": "Languages"
     },
     "testimonials": {
-      "label": "Kind words",
-      "title": "In their *words*"
+      "title": "In their words"
     },
     "contact": {
-      "label": "Contact",
       "nav": "Contact",
-      "form": {
-        "name": "atom",
-        "caption": "Element 33, back where it started."
-      }
+      "hour": 22.5
     },
     "play": {
-      "label": "Off the clock",
-      "title": "When I’m *not* coding",
+      "hour": 20,
+      "title": "When I’m not coding",
       "aside": "Mostly games. If you play any of these, come say hi.",
       "handlesTitle": "Find me",
-      "form": {
-        "name": "chess-king",
-        "caption": "Chess, for when I’m stressed — which explains the Elo."
+      "light": {
+        "figure": "king",
+        "caption": "Chess, for when I’m stressed. Which explains the Elo."
       }
     }
   },
-  "marquee": [
-    "Multi-tenant SaaS",
-    "NestJS",
-    "Flutter",
-    "PostgreSQL",
-    "Applied AI",
-    "Kotlin Multiplatform",
-    "React",
-    "FastAPI",
-    "PyTorch",
-    "Real-time audio",
-    "Security"
-  ],
   "about": {
     "statement": "I build software end to end — the database, the APIs, the web and mobile UI, the ML models and the deployment. Mostly that means *multi-tenant SaaS* that stays fast, secure and properly isolated, and AI features that cite their sources instead of making things up.",
     "body": [
@@ -175,9 +149,9 @@
       "year": 2026,
       "period": "2025 — 2026",
       "featured": true,
-      "form": {
-        "name": "gnn-india",
-        "caption": "Twenty-nine Indian cities as a graph. The light running along the edges is message passing — each city learning from its neighbours’ air."
+      "light": {
+        "figure": "india",
+        "caption": "The 29 cities the model learns from, each joined to its nearest neighbours. Thiruvananthapuram is the bright one at the bottom."
       },
       "summary": "Forecasts India's air quality with a graph neural network I trained from scratch — running on the server and on the phone.",
       "description": [
@@ -246,9 +220,9 @@
       "year": 2026,
       "period": "Oct 2026 — Now",
       "featured": true,
-      "form": {
-        "name": "phone-wave",
-        "caption": "10 ms Opus frames leaving the phone, through an adaptive jitter buffer, into a virtual microphone on the desktop."
+      "light": {
+        "figure": "phone",
+        "caption": "A voice leaving the phone. It crosses to the computer in 10 ms pieces."
       },
       "cover": "images/work/phone-input/desktop.webp",
       "summary": "Turns an Android phone into a low-latency microphone for Windows and Linux — over Wi-Fi, USB or Bluetooth — that Discord, Zoom and OBS can pick like any other mic. Since v1.4 it shares screens both ways, too.",
@@ -334,9 +308,9 @@
       "year": 2026,
       "period": "Jun 2024 — Now",
       "featured": true,
-      "form": {
-        "name": "receipt",
-        "caption": "An ESC/POS receipt. The Flutter POS finds printers over Bluetooth and mDNS and prints from templates."
+      "light": {
+        "figure": "receipt",
+        "caption": "A receipt from the till. The app finds printers over Bluetooth and the local network, and prints from templates."
       },
       "summary": "A multi-tenant restaurant platform for the UK — I designed its permission system, billing, compliance, AI assistant and much of the Flutter POS.",
       "description": [
@@ -395,9 +369,9 @@
       "year": 2026,
       "period": "Oct 2026 — Now",
       "featured": true,
-      "form": {
-        "name": "black-hole",
-        "caption": "Singularity, one of the thirteen templates: a particle per day of contributions, falling into a black hole. On GitHub it’s a plain SVG animated with CSS."
+      "light": {
+        "figure": "singularity",
+        "caption": "Singularity, one of the thirteen templates: every day of your contributions, falling into a black hole."
       },
       "cover": "images/work/readme-templates/cover.webp",
       "summary": "A desktop studio that turns your GitHub activity into original, animated artwork for your profile README — then publishes it to your profile in one commit.",
@@ -492,9 +466,9 @@
       "year": 2026,
       "period": "Jun 2026 — Sep 2026",
       "featured": true,
-      "form": {
-        "name": "embeddings",
-        "caption": "Retrieval without a framework: embeddings in pgvector, a query, and its five nearest neighbours by cosine."
+      "light": {
+        "figure": "embedding",
+        "caption": "A question, and the five passages closest to it. I wrote that lookup by hand on pgvector."
       },
       "summary": "A modular AI platform — content generation, document extraction, résumé scoring and a RAG chatbot — on which I was nearly the sole developer.",
       "description": [
@@ -552,9 +526,9 @@
       "year": 2026,
       "period": "Oct 2026 — Now",
       "featured": true,
-      "form": {
-        "name": "wheel",
-        "caption": "Start dragging a file, tap Shift, Ctrl or Alt, and a radial menu opens at the cursor."
+      "light": {
+        "figure": "wheel",
+        "caption": "Start dragging a file, tap a key, and this menu opens under the cursor."
       },
       "summary": "A fully offline file converter for Windows and Linux (beta): start dragging a file, tap a key, and drop it on a radial menu that opens at the cursor.",
       "description": [
@@ -624,9 +598,9 @@
       "year": 2026,
       "period": "2025 — 2026",
       "featured": true,
-      "form": {
-        "name": "hash-chain",
-        "caption": "Medical records as an append-only ledger: every entry carries the SHA-256 hash of the one before it."
+      "light": {
+        "figure": "queue",
+        "caption": "The waiting room, inside a WhatsApp chat. You’re next."
       },
       "summary": "A WhatsApp-first clinic queue for Kerala — patients book by chatting in English or Malayalam, and the waiting room watches the queue move live.",
       "description": [
@@ -682,9 +656,9 @@
       "year": 2026,
       "period": "2025 — 2026",
       "featured": true,
-      "form": {
-        "name": "knowledge-graph",
-        "caption": "Every node keeps the passage it came from. If the quote isn’t in the source, the node never reaches the graph."
+      "light": {
+        "figure": "graph",
+        "caption": "Every idea in the graph keeps a line back to the page it came from."
       },
       "summary": "Turns study material into an interactive knowledge graph where every node can be traced back to the exact passage it came from.",
       "description": [
@@ -747,9 +721,9 @@
       "year": 2025,
       "period": "Mar 2025 — Feb 2026",
       "featured": true,
-      "form": {
-        "name": "db-tenants",
-        "caption": "Database-per-tenant: created at runtime, resolved by subdomain, kept warm in an LRU of fifty."
+      "light": {
+        "figure": "doors",
+        "caption": "One house, and every care provider behind a door of their own. Each door is a separate database."
       },
       "summary": "A platform for UK residential care providers. I wrote its first commit, designed its database-per-tenant architecture and moved it to serverless.",
       "description": [
@@ -804,9 +778,9 @@
       "year": 2026,
       "period": "Dec 2026 — Now",
       "featured": false,
-      "form": {
-        "name": "broadcast",
-        "caption": "One database per workspace, posts flowing out to six social networks, and leads drifting back in to land in it."
+      "light": {
+        "figure": "megaphone",
+        "caption": "One post, out to six networks."
       },
       "summary": "A multi-tenant CRM and marketing platform — every workspace gets its own database, and posts go out to six social networks from one composer.",
       "description": [
@@ -862,9 +836,9 @@
       "year": 2026,
       "period": "Oct 2026 — Nov 2026",
       "featured": false,
-      "form": {
-        "name": "trace-waterfall",
-        "caption": "A request's trace as a waterfall — a bar per span — with an uptime probe's pulse above it and the slow span where an alert fired."
+      "light": {
+        "figure": "trace",
+        "caption": "One request, split into the steps it took, under the pulse of an uptime check."
       },
       "summary": "Production observability for FloatPro: logs, metrics and traces on Grafana LGTM, uptime probes, alerts, and Grafana behind MFA.",
       "description": [
@@ -916,9 +890,9 @@
       "year": 2026,
       "period": "Nov 2026 — Now",
       "featured": false,
-      "form": {
-        "name": "pose",
-        "caption": "Pose landmarks the way MediaPipe sees them, a gaze ray to the camera, and the answer's waveform with its filler words lit."
+      "light": {
+        "figure": "posture",
+        "caption": "The points the pose model follows while you practise your answer."
       },
       "summary": "A local-first interview and communication coach for Windows and Linux — it watches posture and eye contact, hears fillers and pace, and coaches you afterwards. Nothing leaves the computer.",
       "description": [
@@ -970,9 +944,9 @@
       "year": 2026,
       "period": "Nov 2026 — Now",
       "featured": false,
-      "form": {
-        "name": "orbit-day",
-        "caption": "The day as an orbit: a 24-hour ring, events on inner orbits, a hand at now — and the home server below, syncing whenever it's reachable."
+      "light": {
+        "figure": "day",
+        "caption": "A day as a dial: midnight at the top, events on their own rings, one hand at now."
       },
       "summary": "A personal chief of staff: an offline-first Android app for phone and tablet, an always-on home server behind it, and Claude able to manage it over MCP.",
       "description": [
@@ -1024,9 +998,9 @@
       "year": 2026,
       "period": "Nov 2026 — Now",
       "featured": false,
-      "form": {
-        "name": "console",
-        "caption": "Agents on every machine push to a hub; one WebSocket carries it all to the tablet, where each metric is a ring gauge."
+      "light": {
+        "figure": "gauges",
+        "caption": "Every reading is a ring. The harder the machine works, the more of it fills."
       },
       "summary": "Real-time telemetry from every machine on a home network, streamed to a wall-mounted Android tablet that looks like a spaceship's system console.",
       "description": [
@@ -1077,9 +1051,9 @@
       "year": 2026,
       "period": "Nov 2026",
       "featured": false,
-      "form": {
-        "name": "overlay",
-        "caption": "Your desktop with the overlay in front of it — and the frame the screen share captures, where the overlay isn't there."
+      "light": {
+        "figure": "overlay",
+        "caption": "Two windows. A screen share only ever sees the one at the back."
       },
       "summary": "A private, always-on-top overlay for Windows and Linux that screen shares, recordings and screenshots can't see.",
       "description": [
@@ -1117,9 +1091,9 @@
       "year": 2026,
       "period": "May 2026 — Now",
       "featured": false,
-      "form": {
-        "name": "tiers",
-        "caption": "Five user tiers on one platform: system admins at the top, client-portal users at the base, and scope flowing down through every tier."
+      "light": {
+        "figure": "steps",
+        "caption": "Five tiers of people, drawn like the steps down to a temple pond."
       },
       "summary": "A multi-tenant platform for UK temporary-staffing agencies with five user tiers — I bootstrapped the platform and own the client domain.",
       "description": [
@@ -1168,9 +1142,9 @@
       "year": 2026,
       "period": "Jul 2025 — Apr 2026",
       "featured": false,
-      "form": {
-        "name": "billing-coil",
-        "caption": "One turn per billing period, a bead per day. Partway through the third the plan is upgraded — the coil widens, and the unused days of the old plan cross over as credit."
+      "light": {
+        "figure": "coil",
+        "caption": "A bead for every day, a turn for every month. The coil widens where the plan was upgraded."
       },
       "summary": "One app-agnostic subscription and billing service shared by many products and tenants — proration, dues, tax-aware invoicing and churn analytics.",
       "description": [
@@ -1215,9 +1189,9 @@
       "year": 2026,
       "period": "Mar 2026 — Apr 2026",
       "featured": false,
-      "form": {
-        "name": "barcode",
-        "caption": "A real EAN-13 — 890 is India’s GS1 prefix, and the last digit is its check digit — crossing the scanner at the till."
+      "light": {
+        "figure": "barcode",
+        "caption": "A real barcode: 890 is India’s prefix, and the last digit checks all the others."
       },
       "summary": "A retail and inventory POS with one database per tenant — I built its loyalty engine and GST compliance reporting.",
       "description": [
@@ -1252,9 +1226,9 @@
       "year": 2023,
       "period": "Sep 2023 — Oct 2023",
       "featured": false,
-      "form": {
-        "name": "house-score",
-        "caption": "Know Before You Buy: the checklist as a dial around the house. Each arc is a category sized by its weight; gold is what passed."
+      "light": {
+        "figure": "house",
+        "caption": "A house inside its own score. Each arc is part of the checklist; the dim ones didn’t pass."
       },
       "summary": "A property-verification platform and real-estate CRM for Kerala — shipped by me alone, from first commit to production with full observability.",
       "description": [
@@ -1305,9 +1279,9 @@
       "year": 2023,
       "period": "Aug 2023 — Sep 2023",
       "featured": false,
-      "form": {
-        "name": "funnel",
-        "caption": "Leads fall in and are qualified on the way down — MQL, SQL, opportunity. The few that convert land in the tenant’s own database."
+      "light": {
+        "figure": "funnel",
+        "caption": "Leads falling through the funnel. The few that convert land in the customer’s own database."
       },
       "summary": "An enterprise lead-management CRM on Spring Boot where every customer company gets its own physically isolated database.",
       "description": [
@@ -1353,9 +1327,9 @@
       "year": 2026,
       "period": "2026",
       "featured": false,
-      "form": {
-        "name": "vehicle",
-        "caption": "A vehicle, its odometer and the road it bills for: every kilometre becomes a daily allowance or a receivable."
+      "light": {
+        "figure": "car",
+        "caption": "A hire car, and the road it bills for."
       },
       "summary": "A fleet-finance app for vehicle-hire businesses — one React Native codebase running on Android, iOS and the web.",
       "description": [
@@ -1399,9 +1373,9 @@
       "year": 2026,
       "period": "2026",
       "featured": false,
-      "form": {
-        "name": "playbook",
-        "caption": "Two playbooks, multitenancy and permissions, open on the table — and streaming into the coding agent that loads them."
+      "light": {
+        "figure": "book",
+        "caption": "An open playbook, its lines lifting off towards the agent that reads it."
       },
       "summary": "My production lessons on multi-tenancy and permissions, packaged as skills that AI coding agents load and follow.",
       "description": [
@@ -1641,7 +1615,11 @@
         "**Siga POS (retail, India):** loyalty engine and GSTR-1/2/3B reporting with JSON, PDF and Excel export.",
         "**Cloud & production (AWS):** deploy and run production workloads on AWS Lambda, EC2 and Lightsail — with API Gateway, S3, CloudFront, CDK and GitHub Actions pipelines — run a Grafana LGTM observability stack behind MFA, and own cost analysis and optimisation of the production infrastructure."
       ],
-      "url": "https://sigainfotech.com/"
+      "url": "https://sigainfotech.com/",
+      "light": {
+        "text": "1,230",
+        "caption": "Commits at Siga Infotech, across 14 production repositories."
+      }
     },
     {
       "period": "Aug 2023 — Oct 2023",
@@ -1652,7 +1630,11 @@
       "highlights": [
         "**PropSure:** ~51k lines of TypeScript across a NestJS API, React admin portal and trilingual site; RFC 6238 TOTP, scoped API keys, health-gated deploys with rollback and a full Grafana LGTM stack.",
         "**PropSure LMS:** database-per-tenant on Spring Boot with per-tenant HikariCP pools, staged provisioning, row-level data security and real-time collaboration over STOMP."
-      ]
+      ],
+      "light": {
+        "text": "51k",
+        "caption": "Lines of TypeScript in PropSure, all of them mine."
+      }
     }
   ],
   "highlights": [
@@ -1692,7 +1674,8 @@
       "scoreUnit": "%",
       "result": "First Class",
       "detail": "Major project 88/100 · comprehensive viva 90/100. Degree awarded November 2026. Breathe, Easy Learn, ClinicFlow and FleetBooks were built here.",
-      "level": "degree"
+      "level": "degree",
+      "light": "M.Sc."
     },
     {
       "degree": "B.Sc. Computer Science",
@@ -1703,7 +1686,8 @@
       "scoreUnit": "CCPA",
       "result": "Grade B · 71.03%",
       "detail": "Major project 98/100 (A+). Python, FOSS and web programming labs all A+.",
-      "level": "degree"
+      "level": "degree",
+      "light": "B.Sc."
     },
     {
       "degree": "Higher Secondary — Science",
@@ -1714,7 +1698,8 @@
       "scoreUnit": "%",
       "result": "890 / 1200",
       "detail": "Biology science stream.",
-      "level": "school"
+      "level": "school",
+      "light": "Class 12"
     },
     {
       "degree": "Secondary School (Class 10)",
@@ -1725,29 +1710,34 @@
       "scoreUnit": "%",
       "result": "365 / 500",
       "detail": "",
-      "level": "school"
+      "level": "school",
+      "light": "Class 10"
     }
   ],
   "languages": [
     {
       "name": "Malayalam",
       "level": 5,
-      "note": "Native — read, write, speak"
+      "note": "Native — read, write, speak",
+      "hello": "നമസ്കാരം"
     },
     {
       "name": "English",
       "level": 5,
-      "note": "Fluent — read, write, speak"
+      "note": "Fluent — read, write, speak",
+      "hello": "Hello"
     },
     {
       "name": "Hindi",
       "level": 2,
-      "note": "Basic — speak & understand"
+      "note": "Basic — speak & understand",
+      "hello": "नमस्ते"
     },
     {
       "name": "Tamil",
       "level": 2,
-      "note": "Understand"
+      "note": "Understand",
+      "hello": "வணக்கம்"
     }
   ],
   "play": {
@@ -1823,9 +1813,11 @@
   },
   "testimonials": [],
   "contact": {
-    "headline": "Got a product that needs building *from the database up?*",
+    "headline": "Got a product that needs building from the database up?",
     "text": "I'm happiest owning a feature from schema to production. Write to me about roles, collaborations or an interesting hard problem — I read everything.",
-    "cta": "Say hello"
+    "light": "Say hello",
+    "write": "Write something and the moon will spell it",
+    "cta": "Send it to me"
   },
   "socials": [
     {
@@ -1850,7 +1842,7 @@
     }
   ],
   "footer": {
-    "colophon": "Designed & built in Thiruvananthapuram. Set in Archivo, Instrument Serif and Martian Mono. Every shape on this page is drawn by code from one field of particles."
+    "colophon": "Designed and built in Thiruvananthapuram, and named for the nadumuttam: the open courtyard in the middle of an old Kerala house, where the sun and the rain come in. Set in Anek Malayalam."
   },
   "resume": {
     "summary": "Full-stack engineer who builds products end to end — database, APIs, web and mobile UI, ML models and deployment. At Siga Infotech (Jun 2024 – present) I build and run multi-tenant SaaS platforms across restaurant POS, UK care homes, UK staffing agencies, AI SaaS and retail POS (~1,230 commits, 14 production repositories), and manage their AWS production deployments on Lambda, EC2 and Lightsail, including cost analysis and optimisation. Strongest in database-per-tenant architecture, permission and identity systems, security hardening, and practical AI: RAG, guarded LLM pipelines and on-device ML.",
@@ -1864,5 +1856,13 @@
     ],
     "maxProjectHighlights": 3,
     "photo": "tools/resume/photo.jpg"
+  },
+  "trick": {
+    "title": "Nothing is written on this floor.",
+    "steps": [
+      "The name is sunlight. The water above it is bent, very slightly, so that every ray lands where a letter needs it.",
+      "Bend the water differently and the same light draws something else."
+    ],
+    "rays": "Your browser is aiming {rays} rays. It worked out where each one goes when you opened the page."
   }
 }

@@ -1,10 +1,10 @@
 # Portfolio — Anandhu Suresh
 
-**Atomic** — the whole page sits over one field of 65,536 particles. They open as a single point, bang into the electron cloud of arsenic (As — my initials, element 33), and then take a new shape for every section you scroll to, each drawn from how that project actually works: India's air-quality graph for Breathe, Opus packets leaving a phone for PhoneInput, an ESC/POS receipt for FloatPro, a black hole for README Templates, retrieval on an embedding sphere for AI Hub, a radial menu for OG Converter, a hash-chained ledger for ClinicFlow, a cited knowledge graph for Easy Learn, database-per-tenant for CareRez. "The maker" is a 3D bust rebuilt from my photo.
+**Nadumuttam** (നടുമുറ്റം) — named for the open courtyard in the middle of a traditional Kerala house, where the sun and the rain come in. The page is that courtyard's red-oxide floor under a thin sheet of water, and **nothing is drawn on it**. The name, the portrait and a picture for every project are sunlight: the water is bent so that each ray lands where the picture needs it. Touch the water and the picture breaks, then finds itself again.
 
-Every change of shape is reported as a database transaction in the HUD — scroll forward and it `COMMIT`s, scroll back and it `ROLLBACK`s — and the footer draws a trace of your visit, a span for each section you read, the way I'd trace a request in production. The cursor is a charge that pushes the particles around; a click sends a pulse through them. Orpiment on soot — the yellow sulfide of arsenic — and only night: the particles glow, so there's no day theme.
+Scrolling is a day. It opens at sunrise with the name in Malayalam, flows into English, leans the camera over to show the quarter of a million rays at work, rains at four in the afternoon and ends by moonlight, where whatever a visitor types is spelled out in light. The nav is the shadow of a tiled eave, and the sun on it can be dragged to move through the day.
 
-It also includes a tool that turns the same content into a résumé or biodata, one that rebuilds the 3D portrait, and one that exports the logo files.
+It also includes a tool that turns the same content into a résumé or biodata, one that rebuilds the portrait, and one that exports the brand images.
 
 **All website content lives in [`data.json`](data.json).** Edit that file, not the code.
 
@@ -22,7 +22,7 @@ npm run resume:biodata      # designed Indian-style biodata
 npm run resume:biodata-ats  # ATS-friendly biodata + .txt
 npm run resume:all          # all four
 
-npm run brand               # favicon, mark, avatar and link-preview images (see "The brand")
+npm run brand               # favicon, avatar and link-preview images (see "The brand")
 npm run portrait:3d         # rebuild the 3D bust from tools/portrait/source.png (see "The 3D portrait")
 ```
 
@@ -50,86 +50,53 @@ You can also re-run a deploy from the repo's **Actions** tab ("Deploy to GitHub 
 
 | Key | What it controls |
 | --- | --- |
-| `site` | Page title, SEO description and the preloader switch (the `BEGIN; allocating 65,536 atoms` count). `accent` is the résumé's accent colour; the website's colours are the tokens at the top of `src/style.css` |
-| `profile` | Name (huge in the hero and footer), role, headline, location, timezone (the clocks keep this time), email, phone, website, availability status. `portrait` is the photo the résumé uses; the site uses the 3D bust instead |
-| `hero` | Eyebrow line, intro sentence, a short italic note, and the hero's `form` (the atom) |
-| `sections` | **Every section heading**: label, title, side note and `nav` label (leave `nav` out to keep a section out of the menu). A section can carry a `form` too — see below |
-| `marquee` | The line of skills along the foot of the hero |
-| `about` | Big statement (it lights up word by word as you read), paragraphs, counting stats (decimals work, e.g. `0.945`), "currently" list |
-| `projects` | Your work, in page order. `featured: true` → a full-screen chapter with its own particle `form`; the rest → the **More work** ledger. `gallery` takes image paths or `{ "src", "alt", "wide": true }`. Every project opens a case study at `#/work/<id>` with its metrics, how it works, its links and gallery — and the field takes that project's shape behind it |
-| `services` | What you're brought in for |
-| `skills` | The toolkit. Wrap an item in `*asterisks*` to mark it as a core strength — it's a bright bead on the armillary and gold in the list |
-| `domains` | Industries you know, set in italics under the toolkit |
-| `experience` | Jobs. `url` links the company name (site, case studies and résumé). `highlights` appear behind a "What I did" toggle on the site and as bullets on the résumé |
-| `highlights` | The achievements row under experience; each `tag` decodes like a readout |
-| `education` | Degrees and schooling, each with its score. `level: "school"` entries are left off the résumé but kept on the biodata |
-| `languages` | Spoken languages, with a 0–5 `level` drawn as dots |
-| `testimonials` | Quotes. Empty right now, so the section is hidden. Add some and it appears |
-| `contact`, `socials`, `footer` | The closing block. A social can carry a `note`, shown under the link and on the résumé |
-| `resume` | Résumé-only settings: `summary`, `photo`, which `projects` to include (by id, in order) and `maxProjectHighlights`. The website itself has no résumé link |
+| `site` | Page title and SEO description. `accent` is the résumé's accent colour; the website's colours are the tokens at the top of `src/style.css` and the hours in `src/light/day.js` |
+| `profile` | Name, role, headline, location, email, website, availability. `portrait` is the photo the résumé uses |
+| `hero` | `light`: the name as the sun writes it, one entry per line. `lightMalayalam`: the same in Malayalam (leave it out to skip that step). `intro` and the `hint` beside it |
+| `trick` | The words over the leaning camera. `{rays}` becomes the number of rays being aimed |
+| `sections` | Every heading: `title`, `aside`, `nav` label (leave it out to keep a section out of the menu) and `hour`, the time of day there (6.2 to 24). `rain: true` makes it rain in that section |
+| `about` | Statement, paragraphs, stats, "currently" list |
+| `projects` | Your work, in page order. `featured: true` → a full-screen chapter; the rest → **More work**. Every project has a `light` (see below) and a case study at `#/work/<id>` |
+| `services`, `skills`, `domains` | What you're brought in for, and the toolkit. Wrap a skill in `*asterisks*` to mark it as a core strength. Hovering any skill makes the light spell it |
+| `experience`, `highlights`, `education` | `light` is what the sun writes while that entry is being read. An achievement's `tag` is used the same way |
+| `languages` | `hello` is the greeting the light writes for that language, in its own script |
+| `play`, `testimonials` | Games and quotes. Testimonials are empty right now, so the section is hidden |
+| `contact`, `socials`, `footer` | The closing block. `contact.light` is what the moon writes before anyone types |
+| `resume` | Résumé-only settings: `summary`, `photo`, which `projects` to include (by id, in order) and `maxProjectHighlights` |
 
-**Any section can be removed.** Delete it or leave its list empty and it disappears; the numbering (and the menu) close up automatically.
+**Any section can be removed.** Leave its list empty and it disappears.
 
-### Formations
+### What the light draws
 
-A `form` is `"form": "name"` or `"form": { "name": "…", "caption": "…", …parameters }` on a project, on `hero`, or on any entry in `sections`. The caption becomes that section's figure note (`Fig. 03 — …`). The shapes are drawn by code in [`src/modules/forms.js`](src/modules/forms.js), from real data where there is some:
+A `light` is one of:
 
-| Name | What it draws |
-| --- | --- |
-| `atom` | Arsenic's electron cloud: its p and d orbitals drawn as real \|ψ\|² surfaces, 33 protons and 42 neutrons in the nucleus |
-| `portrait` | The 3D bust; `src` points at the image `npm run portrait:3d` writes |
-| `gnn-india` | 29 Indian cities at their real coordinates, with messages passing along the edges |
-| `phone-wave` | A phone streaming 10 ms Opus frames through a jitter buffer to a desktop |
-| `receipt` | An ESC/POS receipt curling out of a printer |
-| `black-hole` | An accretion disk with a photon ring, lensed over the shadow |
-| `embeddings` | Topics on a unit sphere, a query vector and its five nearest neighbours by cosine |
-| `wheel` | Three rings of a radial menu, a dragged file and the cursor |
-| `hash-chain` | An append-only ledger of linked blocks |
-| `knowledge-graph` | A graph whose highlighted node links back to the passage it came from |
-| `db-tenants` | Twelve tenant databases behind a router |
-| `tiers` | Five stacked user tiers, a bead per seat, scope flowing down through them |
-| `billing-coil` | A turn per billing period and a bead per day, widening at a mid-cycle upgrade that carries the unused days over as credit |
-| `barcode` | A real EAN-13 (India's 890 prefix, computed check digit) under a scanner's beam |
-| `house-score` | A house on its plot inside a dial of weighted checklist categories, gold where items passed |
-| `funnel` | Leads spiralling down through MQL, SQL and opportunity; the few that convert land in a database |
-| `vehicle` | A car on a road with a post every kilometre and its odometer above it |
-| `playbook` | An open book with pages mid-turn, its lines streaming up into an agent |
-| `broadcast` | One workspace database, posts flowing out to six networks and leads drifting back in |
-| `trace-waterfall` | A request's trace as a waterfall of spans, with an uptime probe's pulse above it |
-| `pose` | Upper-body pose landmarks with a gaze ray, over an answer's waveform with its fillers lit |
-| `overlay` | A desktop with an overlay in front, beside the captured frame where the overlay isn't there |
-| `orbit-day` | A 24-hour dial with the day's events on inner orbits, a hand at now and a home server below |
-| `console` | Three agents feeding a hub, one WebSocket to a tablet of ring gauges and a network graph |
-| `stack` | Database → API → web → phone, exploded |
-| `armillary` | The toolkit: a ring per `skills` area, a bead per tool, core strengths bright |
-| `commit-graph` | A lane per repository, a dot per commit — `lanes` and `commits` are parameters |
-| `chess-king` | A Staunton king, lathe-turned |
-| `globe`, `dust` | Fallbacks: a featured project without a `form` gets `globe`; quiet sections rest as `dust` |
+- `"light": "words"` or `{ "text": "words" }` — lettering, in any script
+- `{ "figure": "name", "caption": "…" }` — a drawing from [`src/light/figures.js`](src/light/figures.js)
+- `{ "image": "images/….png" }` — a picture; it reads the red channel, which is where `portrait-3d.png` keeps its light
 
-Hovering a project in the work index or the "More work" list morphs the field into that project's formation, and it holds while the project's case study is open.
+The figures: `india` (29 cities at their real coordinates), `phone`, `receipt`, `singularity`, `embedding`, `wheel`, `queue`, `graph`, `doors`, `megaphone`, `trace`, `posture`, `day`, `gauges`, `overlay`, `steps`, `coil`, `barcode` (a valid EAN-13 with a computed check digit), `house`, `funnel`, `car`, `book`, `ends` and `king`.
 
-The particle count follows the device: 65,536 on a desktop, 32,768 on a machine with 4 GB / 4 cores or less (or a window under 1,100px wide), 16,384 on a phone or touch screen. Without WebGL 2 the page reads as a plain editorial page with a still of the atom; with `prefers-reduced-motion` the shapes still form but change without flying, and nothing drifts or follows the cursor.
+To add one, write a function in `FIGURES` that paints white on black in a 0–1 square. Bold shapes with some tone in them work best; thin parallel bands fold into each other.
 
 ### Text formatting
 
 These work in most text fields:
 
-- `*words*` → *Instrument Serif italic in the accent colour*
 - `**words**` → **bold**
 - `` `code` `` → monospace
-- `{word}` → redacted, then revealed with a wipe (hero intro; single words work best)
+- `*words*` and `{word}` are kept from earlier themes and read as plain words here (in `skills`, `*asterisks*` mark a core strength)
 
 ### Images
 
 Put images in `public/images/` and reference them without a leading slash, e.g. `"src": "images/work/breathe/home.webp"`.
 
-Projects are drawn by their formations, so they need no cover; screenshots go in `gallery` and appear in the case study (PhoneInput and README Templates have them). The résumé and biodata use a tight headshot crop of the photo (`tools/resume/photo.jpg`), made by `python tools/portrait/make_portrait.py photo.jpg --keep-background`. Needs `pip install pillow numpy`; then re-run `npm run resume`.
+Projects are drawn by the light, so they need no cover; screenshots go in `gallery` and appear in the case study (PhoneInput and README Templates have them). The résumé and biodata use a tight headshot crop of the photo (`tools/resume/photo.jpg`), made by `python tools/portrait/make_portrait.py photo.jpg --keep-background`. Needs `pip install pillow numpy`; then re-run `npm run resume`.
 
 ## The 3D portrait (`tools/portrait/make_portrait3d.py`)
 
-"The maker" isn't the photo drawn in dots — it's a bust rebuilt from it. `npm run portrait:3d` runs two small open models locally with ONNX Runtime: **MODNet** cuts the person out (hair and all) and **Depth Anything V2 Small** recovers the shape of the face and shoulders. The script turns the depth into surface normals, relights the bust like a sculpture — a key light, a fill and a rim — and closes it with an inflated back so it has volume as it turns.
+The portrait isn't the photo itself — it's a bust rebuilt and relit from it. `npm run portrait:3d` runs two small open models locally with ONNX Runtime: **MODNet** cuts the person out (hair and all) and **Depth Anything V2 Small** recovers the shape of the face and shoulders. The script turns the depth into surface normals, relights the bust like a sculpture — a key light, a fill and a rim — and closes it with an inflated back so it has volume as it turns.
 
-It writes `public/images/portrait-3d.png`, one image holding the whole bust: red is the lit brightness, green the front depth, blue the back depth. The particle field reads it to place every point in 3D. Stage-by-stage previews go to `tools/portrait/out/`.
+It writes `public/images/portrait-3d.png`, one image holding the whole bust: red is the lit brightness, green the front depth, blue the back depth. This theme uses the red channel: the light aims for it. Stage-by-stage previews go to `tools/portrait/out/`.
 
 To use a new photo, replace `tools/portrait/source.png` (or pass a path) and run it again. Needs `pip install onnxruntime pillow numpy`; the models (~125 MB, both Apache-2.0) download once into `tools/portrait/models/`, which is git-ignored. A head-and-shoulders photo facing the camera works best.
 
@@ -163,43 +130,50 @@ Options: `--template resume|resume-ats|biodata|biodata-ats|all`, `--no-pdf`, `--
 
 ## The brand (`tools/brand/`)
 
-The mark is the atom seen down its diagonal: arsenic's six 4p lobes, phases alternating bone and orpiment, round the nucleus. `npm run brand` writes:
+The mark is **അ**, the first letter of the name, in sunlight. `npm run brand` opens the real site in Chrome or Edge, waits for the water to settle and photographs it:
 
 | File | What it is |
 | --- | --- |
-| `public/favicon.svg` | The mark on a soot tile |
-| `public/brand/mark.svg` | The mark alone, for dark backgrounds |
-| `public/brand/avatar.png` | 1024² profile picture (GitHub, LinkedIn, Discord…): the hero's electron cloud |
-| `public/brand/atom.png` | 1600² the same, for slides or a banner — and the still the site shows without WebGL |
+| `public/favicon.svg` | The mark as a small icon (the privacy pages use it too) |
+| `public/brand/avatar.png` | 1024² profile picture |
+| `public/brand/face.png` | 1024² the portrait in sunlight |
 | `public/og.png` | 1200×630 link preview, referenced from `index.html` |
 
-The PNGs are photographs of the real site: the tool starts Vite, opens the page in Chrome or Edge with WebGL on, waits for the particles to settle and takes the picture. It needs a network connection for the fonts.
+## How the light works
 
-## How the field works
+A pool's floor is covered in bright moving lines because the surface bends sunlight and bunches it up. Those are caustics. This runs the idea backwards: start from the picture, and find where each ray has to land.
 
-One draw call. Every formation is built once on the CPU ([`forms.js`](src/modules/forms.js)) as a list of points — position, size, brightness, accent, a phase for pulses that run along paths, and a spin — and uploaded as one layer of two float texture arrays. The vertex shader ([`field.js`](src/modules/field.js)) reads each particle's place in two layers by `gl_VertexID` and mixes between them, so morphing costs nothing on the CPU: the page only says which two layers and how far between. In flight, particles swirl through 3D simplex noise; at rest they shimmer, more when you scroll fast. The cursor pushes and swirls them in screen space, a click sends a ring outwards, and points away from the focal plane grow and fade like bokeh.
+1. **Draw.** A picture is painted in white on black, and its brightness becomes a density with the same total as the even sunlight falling on the patch. Light is only moved, never added, so the floor round a bright letter really is darker.
+2. **Solve.** [`solver.worker.js`](src/light/solver.worker.js) solves one Poisson equation with a cosine transform (512², about 50 ms), and the GPU lets every ray drift along the result (Moser's construction). That gives a smooth map from "even light" to "this picture" that never tears. It's why a visitor's own words can be written as they type.
+3. **Light.** [`engine.js`](src/light/engine.js) draws the sheet of light as a 513 × 513 mesh, moved by that map and by the water's slope. Brightness is how much each cell was squeezed; where the sheet folds over itself the light adds up, which is a real caustic. Red, green and blue bend by slightly different amounts.
+4. **Water.** Ripples are a 2D wave equation stepped 120 times a second. The cursor, rain and drips push on it. A breeze bends light *before* it is aimed, so bright lines run through a picture without moving its edges; a touch bends it *after*, so a touch breaks the picture.
+5. **Look.** One shader draws the floor, the palm shadows and the water for any camera angle, and the rays themselves are drawn as lines when the camera leans over.
 
-[`director.js`](src/modules/director.js) maps scroll to formations: each element with `data-form` is an anchor whose shape holds while it fills the screen and morphs into the next in between, posed beside its text. It also writes the HUD's transactions, pins the formations' labels to their 3D points, and drives the case-study and menu previews. The formations are built in idle time after the first frame, and three.js loads as its own chunk alongside the fonts.
+One liberty: the map is exact about where light goes, but it isn't the shape of a single physical pane of glass.
+
+[`director.js`](src/director.js) connects the page to all this. Every `[data-sun]` element is a place the patch of light can fall, and the one nearest the middle of the screen has it. Coordinates are CSS pixels throughout, so the floor's grooves sit exactly on the layout's columns and scroll with the text.
 
 ## Under the hood
 
-- [Vite](https://vite.dev) + plain JavaScript, no framework; [three.js](https://threejs.org) for the field, [GSAP](https://gsap.com) for type (SplitText, ScrambleText), [Lenis](https://lenis.darkroom.engineering) for smooth scrolling
-- Fonts: Archivo (variable width — the name stretches into place, and the footer name widens towards the cursor), Instrument Serif and Martian Mono; the clock carries the city's name in Malayalam
-- Optional sound, synthesised with the Web Audio API — a drone, a breath on `BEGIN` and a tick on `COMMIT`; off until you turn it on
-- Responsive from 320px phones to wide desktops; on phones the menu holds the sound switch
-- Respects `prefers-reduced-motion`; keyboard and screen-reader friendly (skip link, real headings, the field is `aria-hidden`); case studies are linkable (`#/work/<id>`) and close with Esc or the back button
+- [Vite](https://vite.dev) + plain JavaScript and raw WebGL 2. The only runtime dependency is [Lenis](https://lenis.darkroom.engineering) for smooth scrolling; about 55 kB of JavaScript, gzipped
+- One typeface, [Anek Malayalam](https://fonts.google.com/specimen/Anek+Malayalam), which covers both scripts
+- Draws less if the machine can't keep up (four quality tiers), and starts lower on phones
+- Without WebGL 2 the same drawings are painted flat on the floor; with `prefers-reduced-motion` the water is still, nothing flies and the opening is skipped
+- Optional sound, synthesised with the Web Audio API; off until you turn it on
+- Keyboard and screen-reader friendly: real headings and text, every picture described, case studies linkable (`#/work/<id>`) and closed with Esc or the back button
 
 ```
-data.json              ← your content
-public/images/         ← your images, and the 3D bust (npm run portrait:3d)
-public/brand/          ← logo files (npm run brand)
-src/render.js          ← turns data.json into markup
-src/style.css          ← all styling; colour tokens at the top
-src/modules/forms.js   ← every formation
-src/modules/field.js   ← the particle engine and its shaders
-src/modules/director.js← scroll → formation, HUD, markers
-src/modules/           ← reveals, case study, visit trace, sound, …
-tools/resume/          ← résumé / biodata generator
-tools/portrait/        ← the 3D portrait builder
-tools/brand/           ← logo and link-preview exporter
+data.json                ← your content
+public/images/           ← your images, and the portrait (npm run portrait:3d)
+src/render.js            ← turns data.json into markup
+src/style.css            ← all styling; colour tokens at the top
+src/director.js          ← scroll → light, time of day, weather, camera
+src/light/engine.js      ← the renderer; shaders.js holds its passes
+src/light/solver.worker.js ← picture → where each ray lands
+src/light/figures.js     ← every drawing, and the lettering
+src/light/day.js         ← the colour of the light at each hour
+src/ui/                  ← case studies, controls, sound, the no-WebGL painting
+tools/resume/            ← résumé / biodata generator
+tools/portrait/          ← the portrait builder
+tools/brand/             ← icon and link-preview exporter
 ```
